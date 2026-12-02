@@ -1,15 +1,16 @@
-import type { Algoritmo } from "@/src/hooks/sortingConfig";
-import type { SortingContext } from "@/src/algoritms/types/SortingContext";
+import type { SortingContext } from "../algoritms/types/SortingContext";
+import type { Algoritmo } from "../hooks/sortingConfig";
+import { CONFIG_ALGORITMOS } from "../hooks/sortingConfig";
 import type { BenchmarkResult } from "./types";
 
-import { bubbleSort } from "@/src/algoritms/bubbleSort";
-import { selectionSort } from "@/src/algoritms/selectionSort";
-import { insertionSort } from "@/src/algoritms/insertionSort";
-import { cocktailSort } from "@/src/algoritms/cocktailSort";
-import { mergeSort } from "@/src/algoritms/mergeSort";
-import { quickSort } from "@/src/algoritms/quickSort";
-import { heapSort } from "@/src/algoritms/heapSort";
-import { shellSort } from "@/src/algoritms/shellSort";
+import { bubbleSort } from "../algoritms/bubbleSort";
+import { selectionSort } from "../algoritms/selectionSort";
+import { insertionSort } from "../algoritms/insertionSort";
+import { cocktailSort } from "../algoritms/cocktailSort";
+import { mergeSort } from "../algoritms/mergeSort";
+import { quickSort } from "../algoritms/quickSort";
+import { heapSort } from "../algoritms/heapSort";
+import { shellSort } from "../algoritms/shellSort";
 
 type SortingFunction = (ctx: SortingContext) => Promise<void>;
 
@@ -28,7 +29,7 @@ export async function executarBenchmark(
   algoritmo: Algoritmo, entrada: number[]
 ): Promise<BenchmarkResult> {
   let comparacoes = 0;
-  let trocas = 0;
+  let movimentacoes = 0;
 
   const contexto: SortingContext = {
     array: [...entrada],
@@ -36,16 +37,20 @@ export async function executarBenchmark(
     sleep: async () => {},
     shouldStop: () => false,
     onCompare: async () => { comparacoes++ },
-    onSwap: () => { trocas++ },
+    onSwap: () => { movimentacoes++ },
     onUpdate: () => {},
   };
 
+  const inicio = performance.now();
   await algoritmos[algoritmo](contexto);
+  const fim = performance.now();
 
   return {
     algoritmo,
+    nome: CONFIG_ALGORITMOS[algoritmo].nome,
     tamanhoEntrada: entrada.length,
     comparacoes,
-    trocas,
+    movimentacoes,
+    tempoMs: fim - inicio,
   };
 }

@@ -1,5 +1,6 @@
 export type InfoComplexidade = {
   piorCaso: string;
+  medioCaso: string;
   melhorCaso: string;
   espaco: string;
 };
@@ -12,6 +13,7 @@ export const CONFIG_ALGORITMOS = {
     nome: "Bubble Sort",
     complexidade: {
       piorCaso: "O(n²)",
+      medioCaso: "O(n²)",
       melhorCaso: "O(n)",
       espaco: "O(1)",
     },
@@ -20,6 +22,7 @@ export const CONFIG_ALGORITMOS = {
     nome: "Selection Sort",
     complexidade: {
       piorCaso: "O(n²)",
+      medioCaso: "O(n²)",
       melhorCaso: "O(n²)",
       espaco: "O(1)",
     },
@@ -28,6 +31,7 @@ export const CONFIG_ALGORITMOS = {
     nome: "Insertion Sort",
     complexidade: {
       piorCaso: "O(n²)",
+      medioCaso: "O(n²)",
       melhorCaso: "O(n)",
       espaco: "O(1)",
     },
@@ -36,6 +40,7 @@ export const CONFIG_ALGORITMOS = {
     nome: "Cocktail Sort",
     complexidade: {
       piorCaso: "O(n²)",
+      medioCaso: "O(n²)",
       melhorCaso: "O(n)",
       espaco: "O(1)",
     },
@@ -44,6 +49,7 @@ export const CONFIG_ALGORITMOS = {
     nome: "Merge Sort",
     complexidade: {
       piorCaso: "O(n log n)",
+      medioCaso: "O(n log n)",
       melhorCaso: "O(n log n)",
       espaco: "O(n)",
     },
@@ -52,6 +58,7 @@ export const CONFIG_ALGORITMOS = {
     nome: "Quick Sort",
     complexidade: {
       piorCaso: "O(n²)",
+      medioCaso: "O(n log n)",
       melhorCaso: "O(n log n)",
       espaco: "O(log n) médio / O(n) pior caso",
     },
@@ -60,6 +67,7 @@ export const CONFIG_ALGORITMOS = {
     nome: "Heap Sort",
     complexidade: {
       piorCaso: "O(n log n)",
+      medioCaso: "O(n log n)",
       melhorCaso: "O(n log n)",
       espaco: "O(1)",
     },
@@ -67,8 +75,9 @@ export const CONFIG_ALGORITMOS = {
   shell: {
     nome: "Shell Sort",
     complexidade: {
-      piorCaso: "O(n²)",
-      melhorCaso: "O(n log n)",
+      piorCaso: "O(n²)*",
+      medioCaso: "O(n^1.5)*",
+      melhorCaso: "O(n log n)*",
       espaco: "O(1)",
     },
   },
