@@ -35,7 +35,6 @@ const BASE_Y = HEIGHT - MARGIN.bottom;
 const Y_TICKS = 5;
 const X_TICKS = 5;
 
-/** Formata números grandes de forma compacta (1,2 mi, 3,4 mil...) */
 function formatarNumero(valor: number): string {
   if (valor >= 1e9) return `${(valor / 1e9).toFixed(1).replace(".", ",")} bi`;
   if (valor >= 1e6) return `${(valor / 1e6).toFixed(1).replace(".", ",")} mi`;
