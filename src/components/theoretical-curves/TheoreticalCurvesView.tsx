@@ -85,22 +85,26 @@ export default function TheoreticalCurvesView() {
     <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50">
       <header className="sticky top-0 z-10 flex items-center justify-between px-8 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur">
         <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            className="flex items-center justify-center w-9 h-9 rounded-xl border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:-translate-x-0.5 transition"
-            title="Voltar ao visualizador"
-          >
-            ←
-          </Link>
+          <div className="flex items-center gap-2.5 group select-none">
+            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-transparent group-hover:scale-105 group-hover:shadow-md group-hover:shadow-indigo-600/20">
+              <svg
+                className="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="18" y1="20" x2="18" y2="4" />
+                <line x1="12" y1="20" x2="12" y2="10" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </div>
 
-          <div>
-            <h1 className="text-lg font-bold tracking-tight leading-tight">
-              AlgoMetrics
-            </h1>
-            <p className="text-xs text-zinc-500">Análise de complexidade</p>
+            <h1 className="text-xl font-bold tracking-tight bg-linear-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">AlgoMetrics</h1>
           </div>
         </div>
-
         <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
           <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
           Análise teórica
@@ -160,7 +164,7 @@ export default function TheoreticalCurvesView() {
                 <button
                   key={opcao.id}
                   onClick={() => setEscala(opcao.id)}
-                  className={`flex-1 py-2 rounded-lg text-sm font-semibold transition ${
+                  className={`flex-1 py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${
                     escala === opcao.id
                       ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm"
                       : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
@@ -235,7 +239,7 @@ export default function TheoreticalCurvesView() {
             <div className="flex items-center gap-2 mb-4">
               <button
                 onClick={() => setSelecionadas(complexidades.map((c) => c.id))}
-                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
               >
                 Selecionar todas
               </button>
@@ -244,13 +248,13 @@ export default function TheoreticalCurvesView() {
 
               <button
                 onClick={() => setSelecionadas([])}
-                className="text-xs font-semibold text-zinc-500 hover:underline"
+                className="text-xs font-semibold text-zinc-500 hover:underline cursor-pointer"
               >
                 Limpar
               </button>
             </div>
 
-            <div className="flex flex-col gap-2.5 max-h-[420px] overflow-y-auto pr-1 -mr-1">
+            <div className="flex flex-col gap-2.5 max-h-117.75 overflow-y-auto pr-1 -mr-1">
               {complexidades.map((classe) => {
                 const ativa = selecionadas.includes(classe.id);
 
@@ -259,7 +263,7 @@ export default function TheoreticalCurvesView() {
                     key={classe.id}
                     onClick={() => alternarCurva(classe.id)}
                     aria-pressed={ativa}
-                    className={`group flex items-start gap-3 p-3.5 rounded-xl border text-left transition ${
+                    className={`group flex items-start gap-3 p-3.5 rounded-xl cursor-pointer border text-left transition ${
                       ativa
                         ? "border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-500/5"
                         : "border-zinc-200 dark:border-zinc-800 opacity-60 hover:opacity-100"
