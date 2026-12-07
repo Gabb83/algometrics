@@ -31,6 +31,7 @@ export function useSorting() {
   const [nomeAlgoritmo, setNomeAlgoritmo] = useState<string>("Selecionar");
   const [complexidade, setComplexidade] = useState<InfoComplexidade>({
     piorCaso: "N/D",
+    medioCaso: "N/D",
     melhorCaso: "N/D",
     espaco: "N/D",
   });
@@ -78,7 +79,7 @@ export function useSorting() {
     setComparando([]);
     setEstaOrdenando(false);
     setNomeAlgoritmo("Nenhum Selecionado");
-    setComplexidade({ piorCaso: "N/D", melhorCaso: "N/D", espaco: "N/D" });
+    setComplexidade({ piorCaso: "N/D", medioCaso: "N/D", melhorCaso: "N/D", espaco: "N/D" });
     setComparacoes(0);
     setTrocas(0);
     resetarCronometro();
