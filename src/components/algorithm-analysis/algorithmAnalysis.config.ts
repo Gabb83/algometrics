@@ -43,8 +43,7 @@ export const CENARIOS_ENTRADA = [
 export type CenarioEntrada = (typeof CENARIOS_ENTRADA)[number]["id"];
 
 export function gerarEntradaExperimental(
-  tamanho: number,
-  cenario: CenarioEntrada
+  tamanho: number, cenario: CenarioEntrada
 ): number[] {
   if (cenario === "ordenado") {
     return Array.from({ length: tamanho }, (_, i) => i + 1);
@@ -60,8 +59,7 @@ export function gerarEntradaExperimental(
 }
 
 export function calcularEsforcoOperacional(
-  comparacoes: number,
-  movimentacoes: number
+  comparacoes: number, movimentacoes: number
 ): number {
   return comparacoes + movimentacoes;
 }

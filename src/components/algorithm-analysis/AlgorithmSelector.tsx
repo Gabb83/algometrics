@@ -1,12 +1,7 @@
 "use client";
 
 import { CONFIG_ALGORITMOS, type Algoritmo } from "@/src/hooks/sortingConfig";
-import {
-  CARD_CLASS,
-  CATEGORIA_ALGORITMO,
-  CORES_ALGORITMOS,
-  TODOS_ALGORITMOS,
-} from "./algorithmAnalysis.config";
+import { CARD_CLASS, CATEGORIA_ALGORITMO, CORES_ALGORITMOS, TODOS_ALGORITMOS } from "./algorithmAnalysis.config";
 
 interface Props {
   selecionados: Algoritmo[];
@@ -16,18 +11,13 @@ interface Props {
 }
 
 export default function AlgorithmSelector({
-  selecionados,
-  onToggle,
-  onSelectAll,
-  onClear,
+  selecionados, onToggle, onSelectAll, onClear,
 }: Props) {
   return (
     <div className={`${CARD_CLASS} p-6`}>
       <div className="mb-4">
         <h3 className="font-bold text-lg">Algoritmos</h3>
-        <p className="text-xs text-zinc-500 mt-1">
-          Selecione os algoritmos para o experimento.
-        </p>
+        <p className="text-xs text-zinc-500 mt-1">Selecione os algoritmos para o experimento.</p>
       </div>
 
       <div className="flex items-center gap-2 mb-4">
@@ -37,9 +27,7 @@ export default function AlgorithmSelector({
         >
           Selecionar todos
         </button>
-
         <span className="text-zinc-300 dark:text-zinc-700">|</span>
-
         <button
           onClick={onClear}
           className="text-xs font-semibold text-zinc-500 hover:underline cursor-pointer"
@@ -70,7 +58,6 @@ export default function AlgorithmSelector({
                 className="w-3 h-3 rounded-full mt-1 shrink-0 ring-4 ring-transparent group-hover:ring-zinc-100 dark:group-hover:ring-zinc-800 transition"
                 style={{ backgroundColor: cor }}
               />
-
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-bold text-sm">{info.nome}</span>
@@ -78,13 +65,11 @@ export default function AlgorithmSelector({
                     {categoria}
                   </span>
                 </div>
-
                 <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1 text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
                   <span>Médio: {info.complexidade.medioCaso}</span>
                   <span>Pior: {info.complexidade.piorCaso}</span>
                 </div>
               </div>
-
               <span
                 className={`ml-auto shrink-0 flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold transition ${
                   ativa

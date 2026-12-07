@@ -3,12 +3,7 @@
 import { useMemo, useState } from "react";
 
 import type { BenchmarkSeries } from "@/src/analysis/types";
-import {
-  CORES_ALGORITMOS,
-  calcularEsforcoOperacional,
-  formatarNumero,
-  type EscalaGrafico,
-} from "./algorithmAnalysis.config";
+import { CORES_ALGORITMOS, calcularEsforcoOperacional, formatarNumero, type EscalaGrafico } from "./algorithmAnalysis.config";
 
 interface Props {
   series: BenchmarkSeries[];

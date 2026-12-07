@@ -4,14 +4,7 @@ import { useMemo, useState } from "react";
 
 import type { BenchmarkSeries } from "@/src/analysis/types";
 import { CONFIG_ALGORITMOS } from "@/src/hooks/sortingConfig";
-import {
-  CARD_CLASS,
-  CATEGORIA_ALGORITMO,
-  CORES_ALGORITMOS,
-  calcularEsforcoOperacional,
-  formatarNumero,
-  type EscalaGrafico,
-} from "./algorithmAnalysis.config";
+import { CARD_CLASS, CATEGORIA_ALGORITMO, CORES_ALGORITMOS, calcularEsforcoOperacional, formatarNumero, type EscalaGrafico } from "./algorithmAnalysis.config";
 
 interface Props {
   serie: BenchmarkSeries;
@@ -40,13 +33,11 @@ export default function IndividualAlgorithmCard({ serie, escala }: Props) {
     movimentacoesFinal
   );
 
-  const pctComparacoes =
-    esforcoFinal > 0 ? Math.round((comparacoesFinal / esforcoFinal) * 100) : 0;
+  const pctComparacoes = esforcoFinal > 0 ? Math.round((comparacoesFinal / esforcoFinal) * 100) : 0;
   const pctMovimentacoes = esforcoFinal > 0 ? 100 - pctComparacoes : 0;
 
   const geometria = useMemo(() => {
-    const transformar = (valor: number) =>
-      escala === "log" ? Math.log10(valor + 1) : valor;
+    const transformar = (valor: number) => escala === "log" ? Math.log10(valor + 1) : valor;
 
     const pontosComEsforco = serie.pontos.map((p) => ({
       n: p.tamanhoEntrada,
@@ -66,9 +57,7 @@ export default function IndividualAlgorithmCard({ serie, escala }: Props) {
 
     const maxX = Math.max(...comOrigem.map((p) => p.n), 1);
     const maxYBruto = Math.max(...comOrigem.map((p) => transformar(p.esforco)), 1);
-    const maxY =
-      escala === "log" ? Math.max(1, Math.ceil(maxYBruto)) : maxYBruto * 1.1;
-
+    const maxY = escala === "log" ? Math.max(1, Math.ceil(maxYBruto)) : maxYBruto * 1.1;
     const getX = (n: number) => MARGIN.left + (n / maxX) * CHART_W;
     const getY = (v: number) => BASE_Y - (transformar(v) / maxY) * CHART_H;
 
@@ -110,8 +99,7 @@ export default function IndividualAlgorithmCard({ serie, escala }: Props) {
     };
   }, [serie.pontos, escala]);
 
-  const pontoAtivo =
-    hoverIdx !== null ? geometria.coords[hoverIdx] : geometria.coords[geometria.coords.length - 1];
+  const pontoAtivo = hoverIdx !== null ? geometria.coords[hoverIdx] : geometria.coords[geometria.coords.length - 1];
 
   return (
     <article className={`${CARD_CLASS} p-5 flex flex-col gap-4`}>
@@ -128,7 +116,6 @@ export default function IndividualAlgorithmCard({ serie, escala }: Props) {
             </span>
           </div>
         </div>
-
         <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-mono">
           {info.complexidade.medioCaso}
         </span>
@@ -307,7 +294,6 @@ export default function IndividualAlgorithmCard({ serie, escala }: Props) {
             </span>
           </div>
         </div>
-
         <div>
           <div className="flex justify-between text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">
             <span>Comparações ({pctComparacoes}%)</span>

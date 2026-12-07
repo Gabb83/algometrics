@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  CARD_CLASS,
-  CENARIOS_ENTRADA,
-  ESCALAS,
-  type CenarioEntrada,
-  type EscalaGrafico,
-} from "./algorithmAnalysis.config";
+import { CARD_CLASS, CENARIOS_ENTRADA, ESCALAS, type CenarioEntrada, type EscalaGrafico } from "./algorithmAnalysis.config";
 
 interface Props {
   tamanhoMaximo: number;
@@ -24,16 +18,9 @@ interface Props {
 const OPCOES_PONTOS = [5, 8, 10, 12];
 
 export default function AnalysisControls({
-  tamanhoMaximo,
-  quantidadePontos,
-  escala,
-  cenario,
-  executando,
-  onTamanhoChange,
-  onQuantidadePontosChange,
-  onEscalaChange,
-  onCenarioChange,
-  onReexecutar,
+  tamanhoMaximo, quantidadePontos, escala, cenario,
+  executando, onTamanhoChange, onQuantidadePontosChange, onEscalaChange,
+  onCenarioChange, onReexecutar,
 }: Props) {
   const progresso = ((tamanhoMaximo - 20) / (300 - 20)) * 100;
 
@@ -41,15 +28,11 @@ export default function AnalysisControls({
     <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       <div className={`${CARD_CLASS} p-5`}>
         <div className="flex justify-between items-center mb-4">
-          <label className="text-sm font-semibold">
-            Entrada máxima
-          </label>
-
+          <label className="text-sm font-semibold">Entrada máxima</label>
           <span className="text-sm font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
             n = {tamanhoMaximo}
           </span>
         </div>
-
         <input
           type="range"
           min="20"
@@ -62,7 +45,6 @@ export default function AnalysisControls({
             background: `linear-gradient(to right, #4f46e5 ${progresso}%, rgb(161 161 170 / 0.25) ${progresso}%)`,
           }}
         />
-
         <div className="flex justify-between text-xs text-zinc-400 mt-2">
           <span>20</span>
           <span>300</span>
@@ -70,10 +52,7 @@ export default function AnalysisControls({
       </div>
 
       <div className={`${CARD_CLASS} p-5`}>
-        <label className="text-sm font-semibold block mb-4">
-          Pontos de amostra
-        </label>
-
+        <label className="text-sm font-semibold block mb-4">Pontos de amostra</label>
         <div className="flex p-1 gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800">
           {OPCOES_PONTOS.map((qtd) => (
             <button
@@ -103,7 +82,6 @@ export default function AnalysisControls({
             {executando ? "Executando..." : "Nova amostra"}
           </button>
         </div>
-
         <div className="flex p-1 gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800">
           {CENARIOS_ENTRADA.map((opcao) => (
             <button
@@ -123,10 +101,7 @@ export default function AnalysisControls({
       </div>
 
       <div className={`${CARD_CLASS} p-5`}>
-        <label className="text-sm font-semibold block mb-4">
-          Escala do gráfico
-        </label>
-
+        <label className="text-sm font-semibold block mb-4">Escala do gráfico</label>
         <div className="flex p-1 gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800">
           {ESCALAS.map((opcao) => (
             <button

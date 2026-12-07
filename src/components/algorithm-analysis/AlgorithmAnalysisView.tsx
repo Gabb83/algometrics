@@ -10,16 +10,7 @@ import AlgorithmSelector from "./AlgorithmSelector";
 import AnalysisControls from "./AnalysisControls";
 import ComparativeEffortChart from "./ComparativeEffortChart";
 import IndividualAlgorithmCard from "./IndividualAlgorithmCard";
-import {
-  CARD_CLASS,
-  CORES_ALGORITMOS,
-  TODOS_ALGORITMOS,
-  calcularEsforcoOperacional,
-  formatarNumero,
-  gerarEntradaExperimental,
-  type CenarioEntrada,
-  type EscalaGrafico,
-} from "./algorithmAnalysis.config";
+import { CARD_CLASS, CORES_ALGORITMOS, TODOS_ALGORITMOS, calcularEsforcoOperacional, formatarNumero, gerarEntradaExperimental, type CenarioEntrada, type EscalaGrafico } from "./algorithmAnalysis.config";
 
 export default function AlgorithmAnalysisView() {
   const [tamanhoMaximo, setTamanhoMaximo] = useState(150);
@@ -34,7 +25,6 @@ export default function AlgorithmAnalysisView() {
 
   const entrada = useMemo(
     () => gerarEntradaExperimental(tamanhoMaximo, cenario),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [tamanhoMaximo, cenario, semente]
   );
 
