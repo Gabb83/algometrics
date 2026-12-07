@@ -41,31 +41,70 @@ A aplicação permite que estudantes e desenvolvedores controlem a velocidade da
 ## 📂 Estrutura do Projeto
 ```
 ├── app
+│   ├── theoretical-curves
+│   │   └── page.tsx
+│   ├── globals.css
+│   ├── layout.tsx
 │   └── page.tsx
-|
+│
 ├── public
-|   └── images
-|
+│   └── images
+│
 ├── src
-│   └── components
-│       ├── Button.tsx
-|       ├── ComparisionPanel.tsx
-|       ├── ComparisionStats.tsx
-|       ├── Footer.tsx
-│       ├── Header.tsx
-│       ├── MetricsCard.tsx
-|       └── SortingVisualizer.tsx
-|
-├── hooks
-│   └── useSorting.ts
-|
+│   ├── algoritms
+│   │   ├── types
+│   │   │   └── SortingContext.ts
+│   │   ├── bubbleSort.ts
+│   │   ├── cocktailSort.ts
+│   │   ├── heapSort.ts
+│   │   ├── insertionSort.ts
+│   │   ├── mergeSort.ts
+│   │   ├── quickSort.ts
+│   │   ├── selectionSort.ts
+│   │   └── shellSort.ts
+│   │
+│   ├── analysis
+│   │   ├── analysisRunner.ts
+│   │   ├── benchmark.ts
+│   │   ├── theoreticalCurves.ts
+│   │   └── types.ts
+│   │
+│   ├── components
+│   │   ├── comparison-mode
+│   │   │   └── ComparisonModeView.tsx
+│   │   ├── single-mode
+│   │   │   └── SingleModeView.tsx
+│   │   ├── theoretical-curves
+│   │   │   ├── ComplexitySelector.tsx
+│   │   │   ├── TheoreticalChart.tsx
+│   │   │   ├── TheoreticalChartPanel.tsx
+│   │   │   ├── TheoreticalControls.tsx
+│   │   │   ├── TheoreticalCurvesView.tsx
+│   │   │   └── theoreticalCurves.config.ts
+│   │   ├── Button.tsx
+│   │   ├── ComparisonPanel.tsx
+│   │   ├── ComparisonStats.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Header.tsx
+│   │   ├── MetricsCard.tsx
+│   │   └── SortingVisualizer.tsx
+│   │
+│   ├── hooks
+│   │   ├── sortingConfig.ts
+│   │   ├── useSorting.ts
+│   │   ├── useSortingArray.ts
+│   │   └── useSortingTimer.ts
+│   │
+│   └── utils
+│       └── executarAlgoritmo.ts
+│
 ├── .dockerignore
 ├── .gitignore
 ├── docker-compose.yml
 ├── Dockerfile
 ├── package.json
 ├── tsconfig.json
-└── README.md     
+└── README.md
 ```
 
 ## 💻 Como Rodar o Projeto (Getting Started)
