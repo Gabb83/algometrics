@@ -104,24 +104,6 @@ export default function AlgorithmAnalysisView() {
               AlgoMetrics
             </h1>
           </Link>
-
-          <nav className="hidden sm:flex items-center gap-1 ml-2 text-xs font-semibold">
-            <Link
-              href="/"
-              className="px-3 py-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
-            >
-              Visualizador
-            </Link>
-            <Link
-              href="/theoretical-curves"
-              className="px-3 py-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
-            >
-              Curvas Teóricas
-            </Link>
-            <span className="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100">
-              Análise Experimental
-            </span>
-          </nav>
         </div>
 
         <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
@@ -132,10 +114,7 @@ export default function AlgorithmAnalysisView() {
 
       <div className="max-w-7xl mx-auto px-6 py-6 space-y-6">
         <section>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Análise Experimental de Algoritmos
-          </h2>
-
+          <h2 className="text-3xl font-bold tracking-tight">Análise Experimental de Algoritmos</h2>
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400 max-w-3xl leading-relaxed">
             Execute experimentos reais com diferentes tamanhos e cenários de
             entrada para observar as curvas de esforço operacional (comparações
@@ -161,9 +140,7 @@ export default function AlgorithmAnalysisView() {
           <div className={`${CARD_CLASS} p-6 lg:col-span-2`}>
             <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-6">
               <div>
-                <h3 className="font-bold text-lg">
-                  Curvas de esforço operacional
-                </h3>
+                <h3 className="font-bold text-lg">Curvas de esforço operacional</h3>
                 <p className="text-xs text-zinc-500 mt-1">
                   Esforço total (comparações + trocas) em função do tamanho da
                   entrada (n)
@@ -191,9 +168,7 @@ export default function AlgorithmAnalysisView() {
                 Σ
               </span>
               <div>
-                <h4 className="font-bold text-sm mb-1">
-                  Cálculo do esforço operacional
-                </h4>
+                <h4 className="font-bold text-sm mb-1">Cálculo do esforço operacional</h4>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   O esforço operacional é calculado como{" "}
                   <code className="px-1.5 py-0.5 rounded bg-indigo-100/70 dark:bg-indigo-500/20 font-mono text-xs text-indigo-700 dark:text-indigo-300">
@@ -218,9 +193,7 @@ export default function AlgorithmAnalysisView() {
           <>
             <section className="space-y-4">
               <div>
-                <h3 className="text-xl font-bold tracking-tight">
-                  Gráficos Individuais &amp; Comparação de Operações
-                </h3>
+                <h3 className="text-xl font-bold tracking-tight">Gráficos Individuais &amp; Comparação de Operações</h3>
                 <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                   Detalhamento por algoritmo com curva própria de esforço,
                   comparação entre comparações e movimentações e complexidade
