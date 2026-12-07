@@ -29,6 +29,7 @@ export function useSorting() {
   
   const [velocidade, setVelocidade] = useState<number>(50);
   const [nomeAlgoritmo, setNomeAlgoritmo] = useState<string>("Selecionar");
+  const [algoritmoSelecionado, setAlgoritmoSelecionado] = useState<Algoritmo | null>(null);
   const [complexidade, setComplexidade] = useState<InfoComplexidade>({
     piorCaso: "N/D",
     melhorCaso: "N/D",
@@ -40,11 +41,12 @@ export function useSorting() {
   const devePararRef = useRef<boolean>(false);
 
   const configurarAlgoritmo = (algoritmo: Algoritmo) => {
-    const config = CONFIG_ALGORITMOS[algoritmo];
+  const config = CONFIG_ALGORITMOS[algoritmo];
 
-    setNomeAlgoritmo(config.nome);
-    setComplexidade(config.complexidade);
-  };
+  setAlgoritmoSelecionado(algoritmo);
+  setNomeAlgoritmo(config.nome);
+  setComplexidade(config.complexidade);
+};
 
   const sleep = (ms: number): Promise<void> => {
     return new Promise<void>((resolve) => {
@@ -78,6 +80,7 @@ export function useSorting() {
     setComparando([]);
     setEstaOrdenando(false);
     setNomeAlgoritmo("Nenhum Selecionado");
+    setAlgoritmoSelecionado(null);
     setComplexidade({ piorCaso: "N/D", melhorCaso: "N/D", espaco: "N/D" });
     setComparacoes(0);
     setTrocas(0);
@@ -163,6 +166,7 @@ export function useSorting() {
     velocidade,
     setVelocidade,
     nomeAlgoritmo,
+    algoritmoSelecionado,
     complexidade,
     comparacoes,
     trocas,

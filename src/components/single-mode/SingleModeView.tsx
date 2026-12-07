@@ -3,6 +3,7 @@ import Footer from "@/src/components/Footer";
 import MetricsCards from "@/src/components/MetricsCard";
 import SortingVisualizer from "@/src/components/SortingVisualizer";
 import type { useSorting } from "@/src/hooks/useSorting";
+import AlgorithmInfo from "@/src/components/AlgorithmInfo";
 
 interface SingleModeViewProps {
   sorting: ReturnType<typeof useSorting>;
@@ -114,6 +115,8 @@ export default function SingleModeView({
           comparando={sorting.comparando}
         />
 
+        <AlgorithmInfo algoritmo={sorting.algoritmoSelecionado} />
+        
         <Footer />
       </section>
     </main>
