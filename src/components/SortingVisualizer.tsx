@@ -7,7 +7,7 @@ export default function SortingVisualizer({ array, comparando }: SortingVisualiz
   const maiorValor = Math.max(...array, 1);
 
   return (
-    <div className="flex items-end justify-center gap-1.5 w-full h-95 bg-white dark:bg-zinc-900 rounded-2xl p-6 md:p-8 shadow-xs border border-zinc-200/60 dark:border-zinc-800/60 mx-auto overflow-hidden">
+    <div className="flex items-end justify-center gap-1.5 w-full shrink-0 h-95 bg-white dark:bg-zinc-900 rounded-2xl p-6 md:p-8 shadow-xs border border-zinc-200/60 dark:border-zinc-800/60 mx-auto overflow-hidden">
       {array.map((valor, indice) => {
         const isComparando = comparando.includes(indice);
         const alturaPercentual = (valor / maiorValor) * 100;
