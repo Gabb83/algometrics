@@ -5,12 +5,15 @@ import ComparisonModeView from "@/src/components/comparison-mode/ComparisonModeV
 import { executarAlgoritmo } from "@/src/utils/executarAlgoritmo";
 import type { Algoritmo } from "@/src/hooks/sortingConfig";
 import Header from "@/src/components/Header";
+import WelcomeTutorial from "@/src/components/WelcomeTutorial";
 import { useSorting } from "@/src/hooks/useSorting";
+import { useWelcomeTutorial } from "@/src/hooks/useWelcomeTutorial";
 import { useState } from "react";
 
 export default function Home() {
   const left = useSorting();
   const right = useSorting();
+  const { mostrarTutorial, abrirTutorial, fecharTutorial } = useWelcomeTutorial();
 
   const [viewMode, setViewMode] = useState<"single" | "compare">("single");
   const [leftAlgorithm, setLeftAlgorithm] = useState<Algoritmo>("bubble");
@@ -48,6 +51,11 @@ export default function Home() {
     right.resetarVisualizador();
   };
 
+  const voltarParaInicio = () => {
+    resetarAmbos();
+    setViewMode("single");
+  };
+
   const executarComparacao = () => {
     executarAlgoritmo(left, leftAlgorithm);
     executarAlgoritmo(right, rightAlgorithm);
@@ -63,7 +71,11 @@ export default function Home() {
         onResetar={resetarAmbos}
         viewMode={viewMode}
         onAlternarModoComparar={alternarModoComparar}
+        onVoltarInicio={voltarParaInicio}
+        onAbrirTutorial={abrirTutorial}
       />
+
+      <WelcomeTutorial isOpen={mostrarTutorial} onClose={fecharTutorial} />
 
       { viewMode === "single" ? (
         <SingleModeView sorting={left} />

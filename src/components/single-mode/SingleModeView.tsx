@@ -1,8 +1,10 @@
+import Link from "next/link";
 import Button from "@/src/components/Button";
 import Footer from "@/src/components/Footer";
 import MetricsCards from "@/src/components/MetricsCard";
 import SortingVisualizer from "@/src/components/SortingVisualizer";
 import type { useSorting } from "@/src/hooks/useSorting";
+import AlgorithmInfo from "@/src/components/AlgorithmInfo";
 
 interface SingleModeViewProps {
   sorting: ReturnType<typeof useSorting>;
@@ -99,6 +101,32 @@ export default function SingleModeView({
             label="Shell Sort"
           />
         </div>
+
+        <h2 className="text-xs font-semibold text-zinc-400 uppercase mt-8 mb-3">
+          Análises
+        </h2>
+
+        <div className="flex flex-col gap-2.5">
+          <Link
+            href="/algorithm-analysis"
+            className="group w-full px-5 py-2.5 text-sm font-semibold rounded-xl flex items-center justify-between transition-all duration-200 active:scale-[0.98] bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-900/60 hover:bg-indigo-50/20 dark:hover:bg-indigo-500/5 shadow-2xs"
+          >
+            <span>Análise Experimental</span>
+            <span className="text-zinc-300 dark:text-zinc-700 font-normal group-hover:text-indigo-400 transition-colors">
+              →
+            </span>
+          </Link>
+
+          <Link
+            href="/theoretical-curves"
+            className="group w-full px-5 py-2.5 text-sm font-semibold rounded-xl flex items-center justify-between transition-all duration-200 active:scale-[0.98] bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-900/60 hover:bg-indigo-50/20 dark:hover:bg-indigo-500/5 shadow-2xs"
+          >
+            <span>Curvas Teóricas</span>
+            <span className="text-zinc-300 dark:text-zinc-700 font-normal group-hover:text-indigo-400 transition-colors">
+              →
+            </span>
+          </Link>
+        </div>
       </section>
 
       <section className="col-span-1 md:col-span-8 p-5 flex flex-col gap-5 overflow-y-auto">
@@ -114,6 +142,8 @@ export default function SingleModeView({
           comparando={sorting.comparando}
         />
 
+        <AlgorithmInfo algoritmo={sorting.algoritmoSelecionado} />
+        
         <Footer />
       </section>
     </main>
