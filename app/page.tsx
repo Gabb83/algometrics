@@ -8,7 +8,7 @@ import Header from "@/src/components/Header";
 import WelcomeTutorial from "@/src/components/WelcomeTutorial";
 import { useSorting } from "@/src/hooks/useSorting";
 import { useWelcomeTutorial } from "@/src/hooks/useWelcomeTutorial";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function Home() {
   const left = useSorting();
@@ -18,6 +18,8 @@ export default function Home() {
   const [viewMode, setViewMode] = useState<"single" | "compare">("single");
   const [leftAlgorithm, setLeftAlgorithm] = useState<Algoritmo>("bubble");
   const [rightAlgorithm, setRightAlgorithm] = useState<Algoritmo>("merge");
+  const [comparacaoFinalizada, setComparacaoFinalizada] = useState<boolean>(false);
+  const comparisonRunIdRef = useRef<number>(0);
 
   const gerarEntradaCompartilhada = (): number[] => {
     return Array.from({ length: 24 }, () =>
@@ -25,7 +27,13 @@ export default function Home() {
     );
   };
 
+  const invalidarComparacao = () => {
+    comparisonRunIdRef.current += 1;
+    setComparacaoFinalizada(false);
+  };
+
   const embaralharAmbos = () => {
+    invalidarComparacao();
     const novoArray = gerarEntradaCompartilhada();
 
     left.definirArray(novoArray);
@@ -33,6 +41,7 @@ export default function Home() {
   };
 
   const alternarModoComparar = () => {
+    invalidarComparacao();
     if (viewMode === "single") {
       const entradaCompartilhada = gerarEntradaCompartilhada();
 
@@ -47,6 +56,7 @@ export default function Home() {
   };
 
   const resetarAmbos = () => {
+    invalidarComparacao();
     left.resetarVisualizador();
     right.resetarVisualizador();
   };
@@ -56,16 +66,42 @@ export default function Home() {
     setViewMode("single");
   };
 
-  const executarComparacao = () => {
-    executarAlgoritmo(left, leftAlgorithm);
-    executarAlgoritmo(right, rightAlgorithm);
+  const handleSetLeftAlgorithm = (algorithm: Algoritmo) => {
+    invalidarComparacao();
+    setLeftAlgorithm(algorithm);
+  };
+
+  const handleSetRightAlgorithm = (algorithm: Algoritmo) => {
+    invalidarComparacao();
+    setRightAlgorithm(algorithm);
+  };
+
+  const executarComparacao = async () => {
+    if (left.estaOrdenando || right.estaOrdenando) return;
+
+    const runId = ++comparisonRunIdRef.current;
+    setComparacaoFinalizada(false);
+
+    await Promise.all([
+      executarAlgoritmo(left, leftAlgorithm),
+      executarAlgoritmo(right, rightAlgorithm),
+    ]);
+
+    if (comparisonRunIdRef.current === runId) {
+      setComparacaoFinalizada(true);
+    }
+  };
+
+  const alterarVelocidade = (novaVelocidade: number) => {
+    left.setVelocidade(novaVelocidade);
+    right.setVelocidade(novaVelocidade);
   };
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-zinc-50 font-sans dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 transition-colors">
       <Header
         velocidade={left.velocidade}
-        setVelocidade={left.setVelocidade}
+        setVelocidade={alterarVelocidade}
         disabled={left.estaOrdenando || right.estaOrdenando}
         onEmbaralhar={embaralharAmbos}
         onResetar={resetarAmbos}
@@ -85,8 +121,9 @@ export default function Home() {
           right={right}
           leftAlgorithm={leftAlgorithm}
           rightAlgorithm={rightAlgorithm}
-          setLeftAlgorithm={setLeftAlgorithm}
-          setRightAlgorithm={setRightAlgorithm}
+          setLeftAlgorithm={handleSetLeftAlgorithm}
+          setRightAlgorithm={handleSetRightAlgorithm}
+          comparacaoFinalizada={comparacaoFinalizada}
           onExecutarComparacao={executarComparacao}
         />
       )}

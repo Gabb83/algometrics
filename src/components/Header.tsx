@@ -65,8 +65,7 @@ export default function Header({
             step="10"
             value={velocidade}
             onChange={(e) => setVelocidade(Number(e.target.value))}
-            disabled={disabled}
-            className="accent-indigo-600 disabled:opacity-50 cursor-pointer h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none"
+            className="accent-indigo-600 cursor-pointer h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none"
           />
           <span className="text-xs text-indigo-600 dark:text-indigo-400 w-12 text-right">{velocidade}ms</span>
         </div>
