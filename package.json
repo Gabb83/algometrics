@@ -9,7 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "google-antigravity": "file:../../../../AppData/Local/Programs/Antigravity IDE/resources/app/extensions/agy",
     "next": "16.2.7",
     "react": "19.2.4",
     "react-dom": "19.2.4"
