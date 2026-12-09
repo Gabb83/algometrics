@@ -136,7 +136,9 @@ export function useSorting() {
 
     const contexto: SortingContext = {
       array: [...array],
-      velocidade: velocidadeRef.current,
+      get velocidade() {
+        return velocidadeRef.current;
+      },
       shouldStop: () => devePararRef.current,
       sleep,
 
