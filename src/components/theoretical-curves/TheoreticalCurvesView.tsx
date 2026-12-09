@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { gerarCurvasTeoricas } from "@/src/analysis/theoreticalCurves";
 import type { ClasseComplexidade } from "@/src/analysis/types";
+import BackToHomeButton from "@/src/components/BackToHomeButton";
 import TheoreticalChartPanel from "./TheoreticalChartPanel";
 import TheoreticalControls from "./TheoreticalControls";
 import ComplexitySelector from "./ComplexitySelector";
@@ -48,7 +50,14 @@ export default function TheoreticalCurvesView() {
     <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50">
       <header className="sticky top-0 z-10 flex items-center justify-between px-8 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2.5 group select-none">
+          <BackToHomeButton />
+          <div className="h-6 w-px bg-zinc-200 dark:bg-zinc-800" />
+          <Link
+            href="/"
+            aria-label="Voltar para a página inicial"
+            title="Voltar para a página inicial"
+            className="flex items-center gap-2.5 group select-none"
+          >
             <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-transparent group-hover:scale-105 group-hover:shadow-md group-hover:shadow-indigo-600/20">
               <svg
                 className="w-5 h-5"
@@ -67,7 +76,7 @@ export default function TheoreticalCurvesView() {
             <h1 className="text-xl font-bold tracking-tight bg-linear-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
               AlgoMetrics
             </h1>
-          </div>
+          </Link>
         </div>
         <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
           <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />

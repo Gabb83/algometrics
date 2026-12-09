@@ -1,0 +1,169 @@
+"use client";
+
+import { useState } from "react";
+import { tutorialSteps } from "@/src/data/tutorialSteps";
+
+type WelcomeTutorialProps = {
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+export default function WelcomeTutorial({
+  isOpen, onClose
+}: WelcomeTutorialProps) {
+  const [etapaAtual, setEtapaAtual] = useState(0);
+
+  if (!isOpen) return null;
+
+  const totalEtapas = tutorialSteps.length;
+  const etapa = tutorialSteps[etapaAtual];
+  const ehPrimeiraEtapa = etapaAtual === 0;
+  const ehUltimaEtapa = etapaAtual === totalEtapas - 1;
+
+  const fechar = () => {
+    setEtapaAtual(0);
+    onClose();
+  };
+
+  const avancar = () => {
+    if (ehUltimaEtapa) {
+      fechar();
+      return;
+    }
+
+    setEtapaAtual((atual) => atual + 1);
+  };
+
+  const retornar = () => {
+    setEtapaAtual((atual) => Math.max(0, atual - 1));
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-xs p-4"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div className="w-full max-w-xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="18" y1="20" x2="18" y2="4" />
+                <line x1="12" y1="20" x2="12" y2="10" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </div>
+            <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              Etapa {etapaAtual + 1} de {totalEtapas}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={fechar}
+            aria-label="Fechar tutorial"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition cursor-pointer"
+          >
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M18 6L6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="p-6">
+          <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+            {etapa.titulo}
+          </h2>
+
+          <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-3 leading-relaxed">
+            {etapa.descricao}
+          </p>
+
+          <ul className="mt-5 space-y-2.5">
+            {etapa.topicos.map((topico, index) => (
+              <li
+                key={index}
+                className="flex items-start gap-2.5 text-sm text-zinc-600 dark:text-zinc-300"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0" />
+                <span>{topico}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 p-4 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-900/40">
+            <p className="text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
+              <span className="font-semibold">Dica: </span>
+              {etapa.dica}
+            </p>
+          </div>
+        </div>
+
+        <div className="px-6 py-4 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 flex flex-col gap-4">
+          <div className="flex items-center justify-center gap-2">
+            {tutorialSteps.map((step, index) => (
+              <button
+                key={step.titulo}
+                type="button"
+                onClick={() => setEtapaAtual(index)}
+                aria-label={`Ir para etapa ${index + 1}`}
+                className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                  index === etapaAtual
+                    ? "w-7 bg-indigo-600 dark:bg-indigo-400"
+                    : "w-2 bg-zinc-300 dark:bg-zinc-700 hover:bg-indigo-400"
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={fechar}
+              className="px-3 py-2 text-sm font-semibold rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition cursor-pointer"
+            >
+              Pular
+            </button>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={retornar}
+                disabled={ehPrimeiraEtapa}
+                className="px-4 py-2 text-sm font-semibold rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-900/60 transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+              >
+                Voltar
+              </button>
+
+              <button
+                type="button"
+                onClick={avancar}
+                className="px-5 py-2 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition active:scale-95 cursor-pointer"
+              >
+                {ehUltimaEtapa ? "Concluir" : "Avançar"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

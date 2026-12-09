@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { executarAnalise } from "@/src/analysis/analysisRunner";
 import type { BenchmarkSeries } from "@/src/analysis/types";
+import BackToHomeButton from "@/src/components/BackToHomeButton";
 import { CONFIG_ALGORITMOS, type Algoritmo } from "@/src/hooks/sortingConfig";
 import AlgorithmSelector from "./AlgorithmSelector";
 import AnalysisControls from "./AnalysisControls";
@@ -83,8 +84,15 @@ export default function AlgorithmAnalysisView() {
   return (
     <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50">
       <header className="sticky top-0 z-10 flex items-center justify-between px-8 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur">
-        <div className="flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-2.5 group select-none">
+        <div className="flex items-center gap-3">
+          <BackToHomeButton />
+          <div className="h-6 w-px bg-zinc-200 dark:bg-zinc-800" />
+          <Link
+            href="/"
+            aria-label="Voltar para a página inicial"
+            title="Voltar para a página inicial"
+            className="flex items-center gap-2.5 group select-none"
+          >
             <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-transparent group-hover:scale-105 group-hover:shadow-md group-hover:shadow-indigo-600/20">
               <svg
                 className="w-5 h-5"

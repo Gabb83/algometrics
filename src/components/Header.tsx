@@ -1,3 +1,5 @@
+import BackToHomeButton from "@/src/components/BackToHomeButton";
+
 type HeaderProps = {
   velocidade: number
   setVelocidade: (v: number) => void;
@@ -6,31 +8,51 @@ type HeaderProps = {
   onResetar: () => void;
   viewMode: "single" | "compare";
   onAlternarModoComparar: () => void;
+  onVoltarInicio?: () => void;
+  onAbrirTutorial?: () => void;
 }
 
 export default function Header({
-  velocidade, setVelocidade, disabled, onEmbaralhar, onResetar, viewMode, onAlternarModoComparar
+  velocidade, setVelocidade, disabled, onEmbaralhar, onResetar, viewMode, onAlternarModoComparar, onVoltarInicio, onAbrirTutorial
 }: HeaderProps) {
   return (
     <header className="flex flex-col sm:flex-row items-center justify-between px-8 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 gap-4 z-10 shadow-xs">
-      <div className="flex items-center gap-2.5 group select-none">
-        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-transparent group-hover:scale-105 group-hover:shadow-md group-hover:shadow-indigo-600/20">
-          <svg
-            className="w-5 h-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="18" y1="20" x2="18" y2="4" />
-            <line x1="12" y1="20" x2="12" y2="10" />
-            <line x1="6" y1="20" x2="6" y2="14" />
-          </svg>
-        </div>
+      <div className="flex items-center gap-3">
+        {viewMode === "compare" && onVoltarInicio && (
+          <>
+            <BackToHomeButton
+              onClick={onVoltarInicio}
+              label="Voltar para a página inicial"
+            />
+            <div className="h-6 w-px bg-zinc-200 dark:bg-zinc-800" />
+          </>
+        )}
 
-        <h1 className="text-xl font-bold tracking-tight bg-linear-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">AlgoMetrics</h1>
+        <button
+          type="button"
+          onClick={onVoltarInicio}
+          aria-label="Voltar para a página inicial"
+          title="Voltar para a página inicial"
+          className="flex items-center gap-2.5 group select-none cursor-pointer"
+        >
+          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-transparent group-hover:scale-105 group-hover:shadow-md group-hover:shadow-indigo-600/20">
+            <svg
+              className="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <line x1="18" y1="20" x2="18" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="10" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+          </div>
+
+          <h1 className="text-xl font-bold tracking-tight bg-linear-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">AlgoMetrics</h1>
+        </button>
       </div>
 
       <div className="flex flex-wrap items-center gap-6">
@@ -55,11 +77,11 @@ export default function Header({
             disabled={disabled}
             className="group flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-900/60 hover:bg-indigo-50/30 dark:hover:bg-indigo-500/5 transition-all duration-200 active:scale-95 disabled:opacity-40 disabled:pointer-events-none shadow-xs cursor-pointer"
           >
-            <svg 
-              className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-transform duration-500 group-hover:rotate-180" 
-              fill="none" 
-              viewBox="0 0 24 24" 
-              stroke="currentColor" 
+            <svg
+              className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-transform duration-500 group-hover:rotate-180"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
               strokeWidth={2}
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M21 24v-5h-.581m0 0a8.003 8.003 0 11-15.357-2" />
@@ -71,21 +93,21 @@ export default function Header({
             onClick={onAlternarModoComparar}
             disabled={disabled}
             className={`group flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl border transition-all duration-200 active:scale-95 disabled:opacity-40 disabled:pointer-events-none shadow-xs cursor-pointer
-              ${viewMode === "compare" 
-                ? "bg-indigo-50 dark:bg-indigo-500/10 border-indigo-200 dark:border-indigo-900/60 text-indigo-600 dark:text-indigo-400" 
+              ${viewMode === "compare"
+                ? "bg-indigo-50 dark:bg-indigo-500/10 border-indigo-200 dark:border-indigo-900/60 text-indigo-600 dark:text-indigo-400"
                 : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-900/60 hover:bg-indigo-50/30 dark:hover:bg-indigo-500/5"
               }`}
           >
-            <svg 
-              className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-transform duration-300" 
-              fill="none" 
-              viewBox="0 0 24 24" 
-              stroke="currentColor" 
+            <svg
+              className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-transform duration-300"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
               strokeWidth={2}
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
             </svg>
-            
+
             {viewMode === "compare" ? "Modo Único" : "Comparar"}
           </button>
 
@@ -108,6 +130,32 @@ export default function Header({
             </svg>
             Resetar
           </button>
+
+          {onAbrirTutorial && (
+            <button
+              type="button"
+              onClick={onAbrirTutorial}
+              aria-label="Abrir tutorial de boas-vindas"
+              title="Abrir tutorial de boas-vindas"
+              className="group flex items-center gap-2 px-3.5 py-2 text-sm font-semibold rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-900/60 hover:bg-indigo-50/30 dark:hover:bg-indigo-500/5 transition-all duration-200 active:scale-95 shadow-xs cursor-pointer"
+            >
+              <svg
+                className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              Tutorial
+            </button>
+          )}
         </div>
       </div>
     </header>
