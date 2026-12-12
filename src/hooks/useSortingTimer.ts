@@ -7,19 +7,26 @@ export function useSortingTimer(velocidade: number) {
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const tempoInicioRef = useRef<number>(0);
+  const tempoAcumuladoRef = useRef<number>(0);
   const velocidadeRef = useRef<number>(velocidade);
 
   useEffect(() => {
     velocidadeRef.current = velocidade;
   }, [velocidade]);
 
-  const iniciarCronometro = () => {
+  const iniciarCronometro = (continuar = false) => {
     pararCronometro();
-    setTempo(0);
-    
-    tempoInicioRef.current = Date.now();
+    const tempoBase = continuar ? tempoAcumuladoRef.current : 0;
+    if (!continuar) {
+      tempoAcumuladoRef.current = 0;
+      setTempo(0);
+    }
+
+    tempoInicioRef.current = Date.now() - tempoBase * 1000;
     timerRef.current = setInterval(() => {
-      setTempo((Date.now() - tempoInicioRef.current) / 1000);
+      const novoTempo = (Date.now() - tempoInicioRef.current) / 1000;
+      tempoAcumuladoRef.current = novoTempo;
+      setTempo(novoTempo);
     }, 10);
   };
 
@@ -32,6 +39,7 @@ export function useSortingTimer(velocidade: number) {
 
   const resetarCronometro = () => {
     pararCronometro();
+    tempoAcumuladoRef.current = 0;
     setTempo(0);
   };
 
