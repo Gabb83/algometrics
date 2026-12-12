@@ -5,6 +5,9 @@ export type EtapaTutorial = {
   descricao: string;
   topicos: string[];
   dica: string;
+  focoId?: string;
+  focoPadding?: number;
+  posicaoModal?: "right" | "bottom-center";
 };
 
 export const tutorialSteps: EtapaTutorial[] = [
@@ -20,6 +23,9 @@ export const tutorialSteps: EtapaTutorial[] = [
   },
   {
     titulo: "Escolha um algoritmo",
+    focoId: "tutorial-menu-algoritmos",
+    focoPadding: 10,
+    posicaoModal: "right",
     descricao:
       "No menu lateral esquerdo, os algoritmos estão divididos entre Simples e Avançados. Clique em qualquer opção para iniciar a ordenação do vetor atual.",
     topicos: [
@@ -30,6 +36,9 @@ export const tutorialSteps: EtapaTutorial[] = [
   },
   {
     titulo: "Visualização e métricas em tempo real",
+    focoId: "tutorial-visualizacao-metricas",
+    focoPadding: 8,
+    posicaoModal: "bottom-center",
     descricao:
       "Durante a execução, as barras em destaque rosa mostram os elementos que estão sendo comparados naquele momento, enquanto os cartões superiores atualizam as métricas.",
     topicos: [
@@ -40,16 +49,22 @@ export const tutorialSteps: EtapaTutorial[] = [
   },
   {
     titulo: "Controles e Modo Comparação",
+    focoId: "tutorial-controles-cabecalho",
+    focoPadding: 6,
     descricao:
-      "Use os controles no cabeçalho para ajustar a velocidade da animação, embaralhar o vetor, resetar a execução ou comparar dois algoritmos simultaneamente.",
+      "Use os controles no cabeçalho para ajustar a velocidade e o tamanho da amostra, embaralhar o vetor, parar (durante a execução) ou resetar e comparar dois algoritmos simultaneamente.",
     topicos: [
       "Velocidade (10ms a 200ms): diminua o ritmo para explicar cada etapa com calma.",
+      "Amostra (5 a 36): altere a quantidade de elementos para observar como o desempenho de cada algoritmo varia conforme o tamanho da entrada.",
       "Modo Comparar: execute dois algoritmos lado a lado sobre o mesmo conjunto de dados.",
     ],
-    dica: "Compare Bubble Sort com Merge Sort no Modo Comparação para demonstrar a diferença entre O(n²) e O(n log n).",
+    dica: "Compare Bubble Sort com Merge Sort variando a amostra no Modo Comparação para demonstrar a diferença entre O(n²) e O(n log n).",
   },
   {
     titulo: "Análises e navegação",
+    focoId: "tutorial-menu-analises",
+    focoPadding: 10,
+    posicaoModal: "right",
     descricao:
       "No menu lateral também é possível acessar a Análise Experimental e as Curvas Teóricas para explorar o crescimento assintótico das classes de complexidade.",
     topicos: [

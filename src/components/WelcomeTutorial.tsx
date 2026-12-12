@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { tutorialSteps } from "@/src/data/tutorialSteps";
 
 type WelcomeTutorialProps = {
@@ -8,12 +8,73 @@ type WelcomeTutorialProps = {
   onClose: () => void;
 };
 
+type SpotlightRect = {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+  right: number;
+  bottom: number;
+  arredondado: boolean;
+  deslocarDireita: boolean;
+};
+
 export default function WelcomeTutorial({
   isOpen, onClose
 }: WelcomeTutorialProps) {
   const [etapaAtual, setEtapaAtual] = useState(0);
+  const [focoRect, setFocoRect] = useState<SpotlightRect | null>(null);
+
+  const etapaConfig = isOpen ? tutorialSteps[etapaAtual] : undefined;
+  const focoId = etapaConfig?.focoId;
+  const focoPadding = etapaConfig?.focoPadding ?? 0;
+  const posicaoModal = etapaConfig?.posicaoModal;
+
+  useEffect(() => {
+    if (!focoId) return;
+
+    const elementoInicial = document.getElementById(focoId);
+    elementoInicial?.scrollIntoView({ block: "nearest" });
+
+    const atualizarRect = () => {
+      const elemento = document.getElementById(focoId);
+      if (!elemento) {
+        setFocoRect(null);
+        return;
+      }
+
+      const r = elemento.getBoundingClientRect();
+      const top = Math.max(0, r.top - focoPadding);
+      const left = Math.max(0, r.left - focoPadding);
+      const right = Math.min(window.innerWidth, r.right + focoPadding);
+      const bottom = Math.min(window.innerHeight, r.bottom + focoPadding);
+
+      setFocoRect({
+        top,
+        left,
+        width: Math.max(0, right - left),
+        height: Math.max(0, bottom - top),
+        right,
+        bottom,
+        arredondado: focoPadding > 0,
+        deslocarDireita: right < window.innerWidth * 0.6,
+      });
+    };
+
+    const rafId = window.requestAnimationFrame(atualizarRect);
+    window.addEventListener("resize", atualizarRect);
+    window.addEventListener("scroll", atualizarRect, true);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", atualizarRect);
+      window.removeEventListener("scroll", atualizarRect, true);
+    };
+  }, [focoId, focoPadding]);
 
   if (!isOpen) return null;
+
+  const spotlight = focoId ? focoRect : null;
 
   const totalEtapas = tutorialSteps.length;
   const etapa = tutorialSteps[etapaAtual];
@@ -40,10 +101,66 @@ export default function WelcomeTutorial({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50"
       role="dialog"
       aria-modal="true"
     >
+      {spotlight ? (
+        <>
+          <div
+            className="fixed bg-zinc-950/60 backdrop-blur-xs"
+            style={{ top: 0, left: 0, right: 0, height: Math.max(0, spotlight.top) }}
+          />
+          <div
+            className="fixed bg-zinc-950/60 backdrop-blur-xs"
+            style={{ top: spotlight.bottom, left: 0, right: 0, bottom: 0 }}
+          />
+          <div
+            className="fixed bg-zinc-950/60 backdrop-blur-xs"
+            style={{
+              top: spotlight.top,
+              left: 0,
+              width: Math.max(0, spotlight.left),
+              height: spotlight.height,
+            }}
+          />
+          <div
+            className="fixed bg-zinc-950/60 backdrop-blur-xs"
+            style={{
+              top: spotlight.top,
+              left: spotlight.right,
+              right: 0,
+              height: spotlight.height,
+            }}
+          />
+          <div
+            className={`fixed ring-2 ring-inset ring-indigo-500 shadow-[0_0_28px_rgba(99,102,241,0.35)] pointer-events-auto ${
+              spotlight.arredondado ? "rounded-2xl" : ""
+            }`}
+            style={{
+              top: spotlight.top,
+              left: spotlight.left,
+              width: spotlight.width,
+              height: spotlight.height,
+            }}
+          />
+        </>
+      ) : (
+        <div className="fixed inset-0 bg-zinc-950/60 backdrop-blur-xs" />
+      )}
+
+      <div
+        className={`relative z-10 flex h-full w-full p-4 transition-all duration-200 ${
+          spotlight && posicaoModal === "bottom-center"
+            ? "items-end justify-center md:pb-6"
+            : "items-center justify-center"
+        }`}
+        style={
+          spotlight && posicaoModal === "right" && spotlight.deslocarDireita
+            ? { paddingLeft: spotlight.right + 16 }
+            : undefined
+        }
+      >
       <div className="w-full max-w-xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
           <div className="flex items-center gap-2.5">
@@ -163,6 +280,7 @@ export default function WelcomeTutorial({
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
