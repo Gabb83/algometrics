@@ -3,8 +3,11 @@ import BackToHomeButton from "@/src/components/BackToHomeButton";
 type HeaderProps = {
   velocidade: number
   setVelocidade: (v: number) => void;
+  tamanhoAmostra: number;
+  onAlterarTamanhoAmostra: (tamanho: number) => void;
   disabled: boolean;
   onEmbaralhar: () => void;
+  onParar: () => void;
   onResetar: () => void;
   viewMode: "single" | "compare";
   onAlternarModoComparar: () => void;
@@ -13,7 +16,7 @@ type HeaderProps = {
 }
 
 export default function Header({
-  velocidade, setVelocidade, disabled, onEmbaralhar, onResetar, viewMode, onAlternarModoComparar, onVoltarInicio, onAbrirTutorial
+  velocidade, setVelocidade, tamanhoAmostra, onAlterarTamanhoAmostra, disabled, onEmbaralhar, onParar, onResetar, viewMode, onAlternarModoComparar, onVoltarInicio, onAbrirTutorial
 }: HeaderProps) {
   return (
     <header className="flex flex-col sm:flex-row items-center justify-between px-8 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 gap-4 z-10 shadow-xs">
@@ -55,7 +58,7 @@ export default function Header({
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-6">
+      <div id="tutorial-controles-cabecalho" className="flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-3 text-sm font-medium bg-zinc-100 dark:bg-zinc-800 px-4 py-2 rounded-xl">
           <span className="text-zinc-500 dark:text-zinc-400">Velocidade:</span>
           <input
@@ -68,6 +71,21 @@ export default function Header({
             className="accent-indigo-600 cursor-pointer h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none"
           />
           <span className="text-xs text-indigo-600 dark:text-indigo-400 w-12 text-right">{velocidade}ms</span>
+        </div>
+
+        <div className={`flex items-center gap-3 text-sm font-medium bg-zinc-100 dark:bg-zinc-800 px-4 py-2 rounded-xl transition-opacity ${disabled ? "opacity-50" : ""}`}>
+          <span className="text-zinc-500 dark:text-zinc-400">Amostra:</span>
+          <input
+            type="range"
+            min="5"
+            max="36"
+            step="1"
+            value={tamanhoAmostra}
+            disabled={disabled}
+            onChange={(e) => onAlterarTamanhoAmostra(Number(e.target.value))}
+            className="accent-indigo-600 cursor-pointer disabled:cursor-not-allowed h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none"
+          />
+          <span className="text-xs text-indigo-600 dark:text-indigo-400 w-8 text-right">{tamanhoAmostra}</span>
         </div>
 
         <div className="flex flex-row gap-4">
@@ -111,23 +129,35 @@ export default function Header({
           </button>
 
           <button
-            onClick={onResetar}
+            onClick={disabled ? onParar : onResetar}
             className="group flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl border border-red-200 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-all duration-200 active:scale-95 shadow-xs cursor-pointer"
           >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M4 4v6h6M5.5 15a7 7 0 1 0 1.5-7"
-              />
-            </svg>
-            Resetar
+            {disabled ? (
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+              </svg>
+            ) : (
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 4v6h6M5.5 15a7 7 0 1 0 1.5-7"
+                />
+              </svg>
+            )}
+            {disabled ? "Parar" : "Resetar"}
           </button>
 
           {onAbrirTutorial && (

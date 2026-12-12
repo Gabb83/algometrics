@@ -5,9 +5,10 @@ type SortingVisualizerProps = {
 
 export default function SortingVisualizer({ array, comparando }: SortingVisualizerProps) {
   const maiorValor = Math.max(...array, 1);
+  const compacto = array.length > 26;
 
   return (
-    <div className="flex items-end justify-center gap-1.5 w-full shrink-0 h-95 bg-white dark:bg-zinc-900 rounded-2xl p-6 md:p-8 shadow-xs border border-zinc-200/60 dark:border-zinc-800/60 mx-auto overflow-hidden">
+    <div className={`flex items-end justify-center ${compacto ? "gap-1" : "gap-1.5"} w-full shrink-0 h-95 bg-white dark:bg-zinc-900 rounded-2xl p-6 md:p-8 shadow-xs border border-zinc-200/60 dark:border-zinc-800/60 mx-auto overflow-hidden`}>
       {array.map((valor, indice) => {
         const isComparando = comparando.includes(indice);
         const alturaPercentual = (valor / maiorValor) * 100;
@@ -24,12 +25,12 @@ export default function SortingVisualizer({ array, comparando }: SortingVisualiz
               }
             `}
           >
-            <p className="
+            <p className={`
               absolute -top-5 left-1/2 -translate-x-1/2 
-              hidden sm:block text-xs font-bold text-zinc-500 dark:text-zinc-400 
+              hidden sm:block ${compacto ? "text-[10px]" : "text-xs"} font-bold text-zinc-500 dark:text-zinc-400 
               group-hover/bar:block group-hover/bar:text-indigo-600 dark:group-hover/bar:text-indigo-400
               transition-colors whitespace-nowrap
-            ">
+            `}>
               {valor}
             </p>
 
