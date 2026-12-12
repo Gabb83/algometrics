@@ -3,7 +3,7 @@
 import SingleModeView from "@/src/components/single-mode/SingleModeView";
 import ComparisonModeView from "@/src/components/comparison-mode/ComparisonModeView";
 import { executarAlgoritmo } from "@/src/utils/executarAlgoritmo";
-import type { Algoritmo } from "@/src/hooks/sortingConfig";
+import { ALTURA_MAXIMA, TAMANHO_PADRAO, type Algoritmo } from "@/src/hooks/sortingConfig";
 import Header from "@/src/components/Header";
 import WelcomeTutorial from "@/src/components/WelcomeTutorial";
 import { useSorting } from "@/src/hooks/useSorting";
@@ -11,58 +11,78 @@ import { useWelcomeTutorial } from "@/src/hooks/useWelcomeTutorial";
 import { useRef, useState } from "react";
 
 export default function Home() {
+  const single = useSorting();
   const left = useSorting();
   const right = useSorting();
   const { mostrarTutorial, abrirTutorial, fecharTutorial } = useWelcomeTutorial();
 
   const [viewMode, setViewMode] = useState<"single" | "compare">("single");
+  const [tamanhoAmostra, setTamanhoAmostra] = useState<number>(TAMANHO_PADRAO);
   const [leftAlgorithm, setLeftAlgorithm] = useState<Algoritmo>("bubble");
   const [rightAlgorithm, setRightAlgorithm] = useState<Algoritmo>("merge");
   const [comparacaoFinalizada, setComparacaoFinalizada] = useState<boolean>(false);
+  const [resumoAberto, setResumoAberto] = useState<boolean>(false);
   const comparisonRunIdRef = useRef<number>(0);
+  const comparacaoInicializadaRef = useRef<boolean>(false);
 
-  const gerarEntradaCompartilhada = (): number[] => {
-    return Array.from({ length: 24 }, () =>
-      Math.floor(Math.random() * (320 - 20)) + 20
+  const estaOrdenando =
+    single.estaOrdenando || left.estaOrdenando || right.estaOrdenando;
+
+  const gerarEntradaCompartilhada = (tamanho = tamanhoAmostra): number[] => {
+    return Array.from({ length: tamanho }, () =>
+      Math.floor(Math.random() * (ALTURA_MAXIMA - 20)) + 20
     );
   };
 
   const invalidarComparacao = () => {
     comparisonRunIdRef.current += 1;
     setComparacaoFinalizada(false);
+    setResumoAberto(false);
   };
 
   const embaralharAmbos = () => {
     invalidarComparacao();
     const novoArray = gerarEntradaCompartilhada();
 
+    single.definirArray(novoArray);
     left.definirArray(novoArray);
     right.definirArray(novoArray);
+    comparacaoInicializadaRef.current = true;
   };
 
   const alternarModoComparar = () => {
-    invalidarComparacao();
-    if (viewMode === "single") {
-      const entradaCompartilhada = gerarEntradaCompartilhada();
+    if (estaOrdenando) return;
 
+    if (viewMode === "single" && !comparacaoInicializadaRef.current) {
+      const entradaCompartilhada = gerarEntradaCompartilhada();
       left.definirArray(entradaCompartilhada);
       right.definirArray(entradaCompartilhada);
-
-      setViewMode("compare");
-      return;
+      comparacaoInicializadaRef.current = true;
     }
 
-    setViewMode("single");
+    setViewMode((prev) => (prev === "single" ? "compare" : "single"));
+  };
+
+  const pararAmbos = () => {
+    if (left.estaOrdenando || right.estaOrdenando) {
+      invalidarComparacao();
+      left.pararOrdenacao();
+      right.pararOrdenacao();
+    }
+    if (single.estaOrdenando) {
+      single.pararOrdenacao();
+    }
   };
 
   const resetarAmbos = () => {
     invalidarComparacao();
+    single.resetarVisualizador();
     left.resetarVisualizador();
     right.resetarVisualizador();
   };
 
   const voltarParaInicio = () => {
-    resetarAmbos();
+    if (estaOrdenando) return;
     setViewMode("single");
   };
 
@@ -81,6 +101,7 @@ export default function Home() {
 
     const runId = ++comparisonRunIdRef.current;
     setComparacaoFinalizada(false);
+    setResumoAberto(false);
 
     await Promise.all([
       executarAlgoritmo(left, leftAlgorithm),
@@ -89,32 +110,56 @@ export default function Home() {
 
     if (comparisonRunIdRef.current === runId) {
       setComparacaoFinalizada(true);
+      setResumoAberto(true);
     }
   };
 
   const alterarVelocidade = (novaVelocidade: number) => {
+    single.setVelocidade(novaVelocidade);
     left.setVelocidade(novaVelocidade);
     right.setVelocidade(novaVelocidade);
+  };
+
+  const alterarTamanhoAmostra = (novoTamanho: number) => {
+    if (estaOrdenando) return;
+
+    invalidarComparacao();
+    setTamanhoAmostra(novoTamanho);
+    const novoArray = gerarEntradaCompartilhada(novoTamanho);
+    single.definirArray(novoArray);
+    left.definirArray(novoArray);
+    right.definirArray(novoArray);
+    comparacaoInicializadaRef.current = true;
+  };
+
+  const handleAbrirTutorial = () => {
+    if (!estaOrdenando && viewMode === "compare") {
+      setViewMode("single");
+    }
+    abrirTutorial();
   };
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-zinc-50 font-sans dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 transition-colors">
       <Header
-        velocidade={left.velocidade}
+        velocidade={single.velocidade}
         setVelocidade={alterarVelocidade}
-        disabled={left.estaOrdenando || right.estaOrdenando}
+        tamanhoAmostra={tamanhoAmostra}
+        onAlterarTamanhoAmostra={alterarTamanhoAmostra}
+        disabled={estaOrdenando}
         onEmbaralhar={embaralharAmbos}
+        onParar={pararAmbos}
         onResetar={resetarAmbos}
         viewMode={viewMode}
         onAlternarModoComparar={alternarModoComparar}
         onVoltarInicio={voltarParaInicio}
-        onAbrirTutorial={abrirTutorial}
+        onAbrirTutorial={handleAbrirTutorial}
       />
 
       <WelcomeTutorial isOpen={mostrarTutorial} onClose={fecharTutorial} />
 
       { viewMode === "single" ? (
-        <SingleModeView sorting={left} />
+        <SingleModeView sorting={single} />
       ) : (
         <ComparisonModeView
           left={left}
@@ -124,6 +169,8 @@ export default function Home() {
           setLeftAlgorithm={handleSetLeftAlgorithm}
           setRightAlgorithm={handleSetRightAlgorithm}
           comparacaoFinalizada={comparacaoFinalizada}
+          resumoAberto={resumoAberto}
+          setResumoAberto={setResumoAberto}
           onExecutarComparacao={executarComparacao}
         />
       )}

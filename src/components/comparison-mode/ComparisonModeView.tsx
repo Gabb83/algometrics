@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import ComparisonPanel from "@/src/components/ComparisonPanel";
 import ComparisonSummary from "@/src/components/comparison-mode/ComparisonSummary";
 import type { Algoritmo } from "@/src/hooks/sortingConfig";
@@ -17,6 +17,8 @@ interface ComparisonModeViewProps {
   setLeftAlgorithm: (algorithm: Algoritmo) => void;
   setRightAlgorithm: (algorithm: Algoritmo) => void;
   comparacaoFinalizada: boolean;
+  resumoAberto: boolean;
+  setResumoAberto: (open: boolean) => void;
   onExecutarComparacao: () => void;
 }
 
@@ -37,9 +39,12 @@ export default function ComparisonModeView({
   setLeftAlgorithm,
   setRightAlgorithm,
   comparacaoFinalizada,
+  resumoAberto,
+  setResumoAberto,
   onExecutarComparacao,
 }: ComparisonModeViewProps) {
   const estaExecutando = left.estaOrdenando || right.estaOrdenando;
+  const estaPausado = left.estaPausado || right.estaPausado;
 
   const report = useMemo(
     () =>
@@ -74,11 +79,6 @@ export default function ComparisonModeView({
   );
 
   const exibirResultados = comparacaoFinalizada && !estaExecutando;
-  const [resumoAberto, setResumoAberto] = useState(false);
-
-  useEffect(() => {
-    setResumoAberto(exibirResultados);
-  }, [exibirResultados]);
 
   return (
     <main className="flex-1 overflow-y-auto bg-zinc-50/50 dark:bg-zinc-950/20 p-6 transition-colors duration-200">
@@ -100,7 +100,7 @@ export default function ComparisonModeView({
           <div className="flex flex-col gap-2 min-w-60">
             <select
               value={leftAlgorithm}
-              disabled={estaExecutando}
+              disabled={estaExecutando || estaPausado}
               onChange={(e) => setLeftAlgorithm(e.target.value as Algoritmo)}
               className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-4 py-3 font-semibold outline-none focus:border-indigo-500 disabled:opacity-50"
             >
@@ -125,7 +125,7 @@ export default function ComparisonModeView({
           <div className="flex flex-col gap-2 min-w-60">
             <select
               value={rightAlgorithm}
-              disabled={estaExecutando}
+              disabled={estaExecutando || estaPausado}
               onChange={(e) => setRightAlgorithm(e.target.value as Algoritmo)}
               className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-4 py-3 font-semibold outline-none focus:border-indigo-500 disabled:opacity-50"
             >
