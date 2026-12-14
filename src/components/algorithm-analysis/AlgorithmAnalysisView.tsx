@@ -1,11 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import { executarAnalise } from "@/src/analysis/analysisRunner";
 import type { BenchmarkSeries } from "@/src/analysis/types";
-import BackToHomeButton from "@/src/components/BackToHomeButton";
+import AnalysisHeader from "@/src/components/AnalysisHeader";
+import WelcomeTutorial from "@/src/components/WelcomeTutorial";
+import {
+  EXPERIMENTAL_TUTORIAL_STORAGE_KEY,
+  experimentalTutorialSteps,
+} from "@/src/data/tutorialSteps";
+import { useWelcomeTutorial } from "@/src/hooks/useWelcomeTutorial";
 import { CONFIG_ALGORITMOS, type Algoritmo } from "@/src/hooks/sortingConfig";
 import AlgorithmSelector from "./AlgorithmSelector";
 import AnalysisControls from "./AnalysisControls";
@@ -14,12 +19,14 @@ import IndividualAlgorithmCard from "./IndividualAlgorithmCard";
 import { CARD_CLASS, CORES_ALGORITMOS, TODOS_ALGORITMOS, calcularEsforcoOperacional, formatarNumero, gerarEntradaExperimental, type CenarioEntrada, type EscalaGrafico } from "./algorithmAnalysis.config";
 
 export default function AlgorithmAnalysisView() {
+  const { mostrarTutorial, abrirTutorial, fecharTutorial } =
+    useWelcomeTutorial(EXPERIMENTAL_TUTORIAL_STORAGE_KEY);
   const [tamanhoMaximo, setTamanhoMaximo] = useState(150);
   const [quantidadePontos, setQuantidadePontos] = useState(8);
   const [escala, setEscala] = useState<EscalaGrafico>("linear");
   const [cenario, setCenario] = useState<CenarioEntrada>("aleatorio");
   const [semente, setSemente] = useState(0);
-  const [selecionados, setSelecionados] = useState<Algoritmo[]>(TODOS_ALGORITMOS);
+  const [selecionados, setSelecionados] = useState<Algoritmo[]>([]);
 
   const [seriesCompletas, setSeriesCompletas] = useState<BenchmarkSeries[]>([]);
   const [chaveConcluida, setChaveConcluida] = useState<string>("");
@@ -83,42 +90,16 @@ export default function AlgorithmAnalysisView() {
 
   return (
     <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50">
-      <header className="sticky top-0 z-10 flex items-center justify-between px-8 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur">
-        <div className="flex items-center gap-3">
-          <BackToHomeButton />
-          <div className="h-6 w-px bg-zinc-200 dark:bg-zinc-800" />
-          <Link
-            href="/"
-            aria-label="Voltar para a página inicial"
-            title="Voltar para a página inicial"
-            className="flex items-center gap-2.5 group select-none"
-          >
-            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-transparent group-hover:scale-105 group-hover:shadow-md group-hover:shadow-indigo-600/20">
-              <svg
-                className="w-5 h-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="20" x2="18" y2="4" />
-                <line x1="12" y1="20" x2="12" y2="10" />
-                <line x1="6" y1="20" x2="6" y2="14" />
-              </svg>
-            </div>
-            <h1 className="text-xl font-bold tracking-tight bg-linear-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
-              AlgoMetrics
-            </h1>
-          </Link>
-        </div>
+      <AnalysisHeader
+        abaAtiva="experimental"
+        onAbrirTutorial={abrirTutorial}
+      />
 
-        <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
-          Análise experimental
-        </span>
-      </header>
+      <WelcomeTutorial
+        isOpen={mostrarTutorial}
+        onClose={fecharTutorial}
+        steps={experimentalTutorialSteps}
+      />
 
       <div className="max-w-7xl mx-auto px-6 py-6 space-y-6">
         <section>
@@ -131,21 +112,26 @@ export default function AlgorithmAnalysisView() {
           </p>
         </section>
 
-        <AnalysisControls
-          tamanhoMaximo={tamanhoMaximo}
-          quantidadePontos={quantidadePontos}
-          escala={escala}
-          cenario={cenario}
-          executando={executando}
-          onTamanhoChange={setTamanhoMaximo}
-          onQuantidadePontosChange={setQuantidadePontos}
-          onEscalaChange={setEscala}
-          onCenarioChange={setCenario}
-          onReexecutar={() => setSemente((s) => s + 1)}
-        />
+        <div id="tutorial-exp-controles">
+          <AnalysisControls
+            tamanhoMaximo={tamanhoMaximo}
+            quantidadePontos={quantidadePontos}
+            escala={escala}
+            cenario={cenario}
+            executando={executando}
+            onTamanhoChange={setTamanhoMaximo}
+            onQuantidadePontosChange={setQuantidadePontos}
+            onEscalaChange={setEscala}
+            onCenarioChange={setCenario}
+            onReexecutar={() => setSemente((s) => s + 1)}
+          />
+        </div>
 
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-          <div className={`${CARD_CLASS} p-6 lg:col-span-2`}>
+          <div
+            id="tutorial-exp-grafico"
+            className={`${CARD_CLASS} p-6 lg:col-span-2`}
+          >
             <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-6">
               <div>
                 <h3 className="font-bold text-lg">Curvas de esforço operacional</h3>
@@ -165,8 +151,7 @@ export default function AlgorithmAnalysisView() {
                 escala={escala}
               />
             ) : (
-              <div className="h-80 flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 text-sm text-zinc-400">
-                <span className="text-2xl">📊</span>
+              <div className="h-80 flex flex-col items-center justify-center rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 text-sm text-zinc-400">
                 Selecione pelo menos um algoritmo para visualizar o gráfico.
               </div>
             )}
@@ -189,12 +174,14 @@ export default function AlgorithmAnalysisView() {
             </section>
           </div>
 
-          <AlgorithmSelector
-            selecionados={selecionados}
-            onToggle={alternarAlgoritmo}
-            onSelectAll={selecionarTodos}
-            onClear={limparSelecao}
-          />
+          <div id="tutorial-exp-algoritmos">
+            <AlgorithmSelector
+              selecionados={selecionados}
+              onToggle={alternarAlgoritmo}
+              onSelectAll={selecionarTodos}
+              onClear={limparSelecao}
+            />
+          </div>
         </section>
 
         {seriesVisiveis.length > 0 && (

@@ -12,7 +12,7 @@ export default function TheoreticalChartPanel({
   series, escala,
 }: Props) {
   return (
-    <div className={`${CARD_CLASS} p-6 lg:col-span-2`}>
+    <div id="tutorial-teo-grafico" className={`${CARD_CLASS} p-6 lg:col-span-2`}>
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-6">
         <div>
           <h3 className="font-bold text-lg">Curvas de crescimento</h3>
@@ -29,9 +29,7 @@ export default function TheoreticalChartPanel({
           escala={escala}
         />
       ) : (
-        <div className="h-80 flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 text-sm text-zinc-400">
-          <span className="text-2xl">📈</span>
-
+        <div className="h-80 flex flex-col items-center justify-center rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 text-sm text-zinc-400">
           Selecione pelo menos uma curva para visualizar o gráfico.
         </div>
       )}
