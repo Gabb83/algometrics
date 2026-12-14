@@ -142,6 +142,7 @@ export default function SingleModeView({
         <div id="tutorial-visualizacao-metricas" className="flex flex-col gap-5">
           <MetricsCards
             nomeAlgoritmo={sorting.nomeAlgoritmo}
+            tempo={sorting.tempo}
             complexidade={sorting.complexidade}
             comparacoes={sorting.comparacoes}
             trocas={sorting.trocas}

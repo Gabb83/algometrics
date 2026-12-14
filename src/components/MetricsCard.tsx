@@ -2,13 +2,14 @@ import type { InfoComplexidade } from "@/src/hooks/sortingConfig";
 
 type MetricsCardsProps = {
   nomeAlgoritmo: string;
+  tempo: number;
   complexidade: InfoComplexidade;
   comparacoes: number;
   trocas: number;
 };
 
 export default function MetricsCards({
-  nomeAlgoritmo, complexidade, comparacoes, trocas,
+  nomeAlgoritmo, tempo, complexidade, comparacoes, trocas,
 }: MetricsCardsProps) {
   const cards = [
     {
@@ -20,6 +21,16 @@ export default function MetricsCards({
       valorClass: "text-sm font-extrabold text-indigo-600 dark:text-indigo-400 truncate mt-2",
       barClass: "bg-indigo-500/40 dark:bg-indigo-500/30",
       tooltipAlign: "sm:left-0 sm:translate-x-0",
+    },
+    {
+      titulo: "Tempo",
+      valor: `${tempo.toFixed(2)}s`,
+      descricao: "Tempo decorrido da execução visual na velocidade selecionada.",
+      cardClass: "bg-white dark:bg-zinc-900",
+      dotClass: "bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.5)]",
+      valorClass: "text-sm font-mono font-bold text-cyan-600 dark:text-cyan-400 mt-2",
+      barClass: "bg-cyan-500/40 dark:bg-cyan-500/30",
+      tooltipAlign: "left-1/2 -translate-x-1/2",
     },
     {
       titulo: "Pior Caso",
@@ -74,8 +85,8 @@ export default function MetricsCards({
   ];
 
   return (
-    <div className="w-full max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 sm:grid-cols-6 gap-4 w-full">
+    <div className="w-full">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 w-full">
         {cards.map((card) => (
           <div key={card.titulo} className="group relative">
             <div className={`${card.cardClass} border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 flex flex-col justify-between relative overflow-hidden shadow-xs cursor-help`}>
