@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { tutorialSteps } from "@/src/data/tutorialSteps";
+import { tutorialSteps, type EtapaTutorial } from "@/src/data/tutorialSteps";
 
 type WelcomeTutorialProps = {
   isOpen: boolean;
   onClose: () => void;
+  steps?: EtapaTutorial[];
 };
 
 type SpotlightRect = {
@@ -17,15 +18,16 @@ type SpotlightRect = {
   bottom: number;
   arredondado: boolean;
   deslocarDireita: boolean;
+  deslocarEsquerda: number;
 };
 
 export default function WelcomeTutorial({
-  isOpen, onClose
+  isOpen, onClose, steps = tutorialSteps
 }: WelcomeTutorialProps) {
   const [etapaAtual, setEtapaAtual] = useState(0);
   const [focoRect, setFocoRect] = useState<SpotlightRect | null>(null);
 
-  const etapaConfig = isOpen ? tutorialSteps[etapaAtual] : undefined;
+  const etapaConfig = isOpen ? steps[etapaAtual] : undefined;
   const focoId = etapaConfig?.focoId;
   const focoPadding = etapaConfig?.focoPadding ?? 0;
   const posicaoModal = etapaConfig?.posicaoModal;
@@ -58,6 +60,8 @@ export default function WelcomeTutorial({
         bottom,
         arredondado: focoPadding > 0,
         deslocarDireita: right < window.innerWidth * 0.6,
+        deslocarEsquerda:
+          left > window.innerWidth * 0.4 ? window.innerWidth - left + 16 : 0,
       });
     };
 
@@ -76,8 +80,8 @@ export default function WelcomeTutorial({
 
   const spotlight = focoId ? focoRect : null;
 
-  const totalEtapas = tutorialSteps.length;
-  const etapa = tutorialSteps[etapaAtual];
+  const totalEtapas = steps.length;
+  const etapa = steps[etapaAtual];
   const ehPrimeiraEtapa = etapaAtual === 0;
   const ehUltimaEtapa = etapaAtual === totalEtapas - 1;
 
@@ -153,12 +157,16 @@ export default function WelcomeTutorial({
         className={`relative z-10 flex h-full w-full p-4 transition-all duration-200 ${
           spotlight && posicaoModal === "bottom-center"
             ? "items-end justify-center md:pb-6"
-            : "items-center justify-center"
+            : spotlight && posicaoModal === "right-edge"
+              ? "items-center justify-center md:justify-end md:p-6"
+              : "items-center justify-center"
         }`}
         style={
           spotlight && posicaoModal === "right" && spotlight.deslocarDireita
             ? { paddingLeft: spotlight.right + 16 }
-            : undefined
+            : spotlight && posicaoModal === "left" && spotlight.deslocarEsquerda > 0
+              ? { paddingRight: spotlight.deslocarEsquerda }
+              : undefined
         }
       >
       <div className="w-full max-w-xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
@@ -236,7 +244,7 @@ export default function WelcomeTutorial({
 
         <div className="px-6 py-4 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 flex flex-col gap-4">
           <div className="flex items-center justify-center gap-2">
-            {tutorialSteps.map((step, index) => (
+            {steps.map((step, index) => (
               <button
                 key={step.titulo}
                 type="button"
