@@ -4,6 +4,7 @@ import SingleModeView from "@/src/components/single-mode/SingleModeView";
 import ComparisonModeView from "@/src/components/comparison-mode/ComparisonModeView";
 import { executarAlgoritmo } from "@/src/utils/executarAlgoritmo";
 import { ALTURA_MAXIMA, TAMANHO_PADRAO, type Algoritmo } from "@/src/hooks/sortingConfig";
+import type { CenarioEntrada } from "@/src/components/algorithm-analysis/algorithmAnalysis.config";
 import Header from "@/src/components/Header";
 import WelcomeTutorial from "@/src/components/WelcomeTutorial";
 import { useSorting } from "@/src/hooks/useSorting";
@@ -18,6 +19,7 @@ export default function Home() {
 
   const [viewMode, setViewMode] = useState<"single" | "compare">("single");
   const [tamanhoAmostra, setTamanhoAmostra] = useState<number>(TAMANHO_PADRAO);
+  const [cenarioEntrada, setCenarioEntrada] = useState<CenarioEntrada>("aleatorio");
   const [leftAlgorithm, setLeftAlgorithm] = useState<Algoritmo>("bubble");
   const [rightAlgorithm, setRightAlgorithm] = useState<Algoritmo>("merge");
   const [comparacaoFinalizada, setComparacaoFinalizada] = useState<boolean>(false);
@@ -28,7 +30,22 @@ export default function Home() {
   const estaOrdenando =
     single.estaOrdenando || left.estaOrdenando || right.estaOrdenando;
 
-  const gerarEntradaCompartilhada = (tamanho = tamanhoAmostra): number[] => {
+  const gerarEntradaCompartilhada = (
+    tamanho = tamanhoAmostra,
+    cenario: CenarioEntrada = cenarioEntrada
+  ): number[] => {
+    if (cenario === "ordenado") {
+      return Array.from({ length: tamanho }, (_, i) =>
+        Math.round(20 + (i * (ALTURA_MAXIMA - 20)) / Math.max(1, tamanho - 1))
+      );
+    }
+
+    if (cenario === "reverso") {
+      return Array.from({ length: tamanho }, (_, i) =>
+        Math.round(ALTURA_MAXIMA - (i * (ALTURA_MAXIMA - 20)) / Math.max(1, tamanho - 1))
+      );
+    }
+
     return Array.from({ length: tamanho }, () =>
       Math.floor(Math.random() * (ALTURA_MAXIMA - 20)) + 20
     );
@@ -40,9 +57,10 @@ export default function Home() {
     setResumoAberto(false);
   };
 
-  const embaralharAmbos = () => {
+  const embaralharAmbos = (cenario: CenarioEntrada = "aleatorio") => {
     invalidarComparacao();
-    const novoArray = gerarEntradaCompartilhada();
+    setCenarioEntrada(cenario);
+    const novoArray = gerarEntradaCompartilhada(tamanhoAmostra, cenario);
 
     single.definirArray(novoArray);
     left.definirArray(novoArray);
@@ -147,6 +165,7 @@ export default function Home() {
         tamanhoAmostra={tamanhoAmostra}
         onAlterarTamanhoAmostra={alterarTamanhoAmostra}
         disabled={estaOrdenando}
+        cenarioEntrada={cenarioEntrada}
         onEmbaralhar={embaralharAmbos}
         onParar={pararAmbos}
         onResetar={resetarAmbos}
