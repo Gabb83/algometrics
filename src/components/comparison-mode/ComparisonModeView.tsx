@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import ComparisonPanel from "@/src/components/ComparisonPanel";
+import ComparisonStats from "@/src/components/ComparisonStats";
+import SortingVisualizer from "@/src/components/SortingVisualizer";
 import ComparisonSummary from "@/src/components/comparison-mode/ComparisonSummary";
 import type { Algoritmo } from "@/src/hooks/sortingConfig";
 import { useSorting } from "@/src/hooks/useSorting";
@@ -86,7 +88,7 @@ export default function ComparisonModeView({
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
           <div>
             <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
-              🔬 Modo Comparação
+              Modo Comparação
             </h2>
             <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
               Compare dois algoritmos executando simultaneamente sobre o mesmo
@@ -167,7 +169,99 @@ export default function ComparisonModeView({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+      {/* Mobile / Tablet: Métricas A -> Gráfico A -> Gráfico B -> Métricas B */}
+      <div className="flex flex-col gap-3 xl:hidden">
+        {[
+          {
+            side: "left" as const,
+            data: left,
+            distribution: report.leftDistribution,
+            metricasPrimeiro: true,
+          },
+          {
+            side: "right" as const,
+            data: right,
+            distribution: report.rightDistribution,
+            metricasPrimeiro: false,
+          },
+        ].map(({ side, data, distribution, metricasPrimeiro }) => {
+          const isWinner = exibirResultados && report.overallWinner === side;
+
+          const grafico = (
+            <div className="p-2.5">
+              <SortingVisualizer
+                array={data.array}
+                comparando={data.comparando}
+                alturaClass="h-44 sm:h-56"
+              />
+            </div>
+          );
+
+          const metricas = (
+            <div className="p-3">
+              <ComparisonStats
+                comparacoes={data.comparacoes}
+                trocas={data.trocas}
+                tempo={data.tempo}
+                complexidade={data.complexidade}
+                distribution={distribution}
+                showComparisonBadges={exibirResultados}
+                comparacoesDiff={buildDiffBadge(report.comparacoes, side)}
+                trocasDiff={buildDiffBadge(report.trocas, side)}
+                tempoDiff={buildDiffBadge(report.tempo, side)}
+              />
+            </div>
+          );
+
+          return (
+            <section
+              key={`mobile-panel-${side}`}
+              className={`rounded-2xl border bg-white dark:bg-zinc-900 shadow-xs overflow-hidden transition-colors ${
+                isWinner
+                  ? "border-emerald-400/80 dark:border-emerald-600/70"
+                  : "border-zinc-200 dark:border-zinc-800"
+              }`}
+            >
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800">
+                <div className="flex items-center gap-2 min-w-0">
+                  <h3 className="text-sm font-bold text-indigo-600 dark:text-indigo-400 truncate">
+                    {data.nomeAlgoritmo}
+                  </h3>
+                  {isWinner && (
+                    <span className="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-semibold">
+                      Vencedor
+                    </span>
+                  )}
+                </div>
+                <div
+                  className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                    data.estaOrdenando
+                      ? "bg-amber-500 animate-pulse"
+                      : exibirResultados
+                        ? "bg-emerald-500"
+                        : "bg-zinc-300 dark:bg-zinc-700"
+                  }`}
+                />
+              </div>
+
+              {metricasPrimeiro ? (
+                <>
+                  {metricas}
+                  {grafico}
+                </>
+              ) : (
+                <>
+                  {grafico}
+                  {metricas}
+                </>
+              )}
+            </section>
+          );
+        })}
+      </div>
+
+      {/* Desktop: painéis completos lado a lado (inalterado) */}
+      <div className="hidden xl:grid xl:grid-cols-2 gap-6">
         <ComparisonPanel
           nomeAlgoritmo={left.nomeAlgoritmo}
           array={left.array}

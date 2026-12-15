@@ -1,9 +1,14 @@
 type SortingVisualizerProps = {
   array: number[];
   comparando: number[];
+  alturaClass?: string;
 };
 
-export default function SortingVisualizer({ array, comparando }: SortingVisualizerProps) {
+export default function SortingVisualizer({
+  array,
+  comparando,
+  alturaClass = "h-56 sm:h-72 md:h-95",
+}: SortingVisualizerProps) {
   const maiorValor = Math.max(...array, 1);
   const compacto = array.length > 26;
 
@@ -17,7 +22,7 @@ export default function SortingVisualizer({ array, comparando }: SortingVisualiz
           : "text-[5.5px] -top-2.5";
 
   return (
-    <div className={`flex items-end justify-center ${compacto ? "gap-0.5 sm:gap-1" : "gap-0.5 sm:gap-1.5"} w-full shrink-0 h-56 sm:h-72 md:h-95 bg-white dark:bg-zinc-900 rounded-2xl px-3 pb-3 pt-6 sm:p-6 md:p-8 shadow-xs border border-zinc-200/60 dark:border-zinc-800/60 mx-auto overflow-hidden`}>
+    <div className={`flex items-end justify-center ${compacto ? "gap-0.5 sm:gap-1" : "gap-0.5 sm:gap-1.5"} w-full shrink-0 ${alturaClass} bg-white dark:bg-zinc-900 rounded-2xl px-3 pb-3 pt-6 sm:p-6 md:p-8 shadow-xs border border-zinc-200/60 dark:border-zinc-800/60 mx-auto overflow-hidden`}>
       {array.map((valor, indice) => {
         const isComparando = comparando.includes(indice);
         const alturaPercentual = (valor / maiorValor) * 100;
