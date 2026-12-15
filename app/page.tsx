@@ -158,7 +158,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-zinc-50 font-sans dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 transition-colors">
+    <div className="flex flex-col min-h-screen md:h-screen w-full md:w-screen md:overflow-hidden bg-zinc-50 font-sans dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 transition-colors">
       <Header
         velocidade={single.velocidade}
         setVelocidade={alterarVelocidade}

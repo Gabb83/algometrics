@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { InfoComplexidade } from "@/src/hooks/sortingConfig";
 
 type MetricsCardsProps = {
@@ -11,6 +14,8 @@ type MetricsCardsProps = {
 export default function MetricsCards({
   nomeAlgoritmo, tempo, complexidade, comparacoes, trocas,
 }: MetricsCardsProps) {
+  const [tooltipAtivo, setTooltipAtivo] = useState<string | null>(null);
+
   const cards = [
     {
       titulo: "Algoritmo",
@@ -30,7 +35,7 @@ export default function MetricsCards({
       dotClass: "bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.5)]",
       valorClass: "text-sm font-mono font-bold text-cyan-600 dark:text-cyan-400 mt-2",
       barClass: "bg-cyan-500/40 dark:bg-cyan-500/30",
-      tooltipAlign: "left-1/2 -translate-x-1/2",
+      tooltipAlign: "sm:left-1/2 sm:-translate-x-1/2",
     },
     {
       titulo: "Pior Caso",
@@ -40,7 +45,7 @@ export default function MetricsCards({
       dotClass: "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.5)]",
       valorClass: "text-sm font-mono font-bold text-rose-500 mt-2",
       barClass: "bg-rose-500/40 dark:bg-rose-500/30",
-      tooltipAlign: "left-1/2 -translate-x-1/2",
+      tooltipAlign: "sm:left-1/2 sm:-translate-x-1/2",
     },
     {
       titulo: "Melhor Caso",
@@ -50,7 +55,7 @@ export default function MetricsCards({
       dotClass: "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]",
       valorClass: "text-sm font-mono font-bold text-emerald-500 mt-2",
       barClass: "bg-emerald-500/40 dark:bg-emerald-500/30",
-      tooltipAlign: "left-1/2 -translate-x-1/2",
+      tooltipAlign: "sm:left-1/2 sm:-translate-x-1/2",
     },
     {
       titulo: "Espaço",
@@ -60,7 +65,7 @@ export default function MetricsCards({
       dotClass: "bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]",
       valorClass: "text-sm font-mono font-bold text-blue-500 mt-2",
       barClass: "bg-blue-500/40 dark:bg-blue-500/30",
-      tooltipAlign: "left-1/2 -translate-x-1/2",
+      tooltipAlign: "sm:left-1/2 sm:-translate-x-1/2",
     },
     {
       titulo: "Comparações",
@@ -70,7 +75,7 @@ export default function MetricsCards({
       dotClass: "bg-amber-500 animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.6)]",
       valorClass: "text-sm font-bold font-mono text-zinc-800 dark:text-zinc-100 mt-2",
       barClass: "bg-amber-500/30 dark:bg-amber-500/20",
-      tooltipAlign: "left-1/2 -translate-x-1/2",
+      tooltipAlign: "sm:left-1/2 sm:-translate-x-1/2",
     },
     {
       titulo: "Trocas (Swaps)",
@@ -86,26 +91,50 @@ export default function MetricsCards({
 
   return (
     <div className="w-full">
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 w-full">
-        {cards.map((card) => (
-          <div key={card.titulo} className="group relative">
-            <div className={`${card.cardClass} border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 flex flex-col justify-between relative overflow-hidden shadow-xs cursor-help`}>
-              <div className="flex justify-between items-center w-full">
-                <p className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">{card.titulo}</p>
-                <div className={`w-1.5 h-1.5 rounded-full ${card.dotClass}`} />
-              </div>
-              <p className={card.valorClass}>{card.valor}</p>
-              <div className={`absolute bottom-0 left-0 right-0 h-0.5 ${card.barClass}`} />
-            </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4 w-full">
+        {cards.map((card, index) => {
+          const aberto = tooltipAtivo === card.titulo;
+          const ehUltimo = index === cards.length - 1;
+          const mobileAlign = ehUltimo
+            ? "left-1/2 -translate-x-1/2"
+            : index % 2 === 0
+              ? "left-0 translate-x-0"
+              : "right-0 left-auto translate-x-0";
 
+          return (
             <div
-              role="tooltip"
-              className={`pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute top-full mt-2 z-30 w-56 left-1/2 -translate-x-1/2 ${card.tooltipAlign} rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300 shadow-lg`}
+              key={card.titulo}
+              className={`group relative ${
+                ehUltimo
+                  ? "col-span-2 sm:col-span-1 w-[calc(50%-0.375rem)] sm:w-full mx-auto"
+                  : ""
+              }`}
+              onClick={() =>
+                setTooltipAtivo((atual) =>
+                  atual === card.titulo ? null : card.titulo
+                )
+              }
             >
-              {card.descricao}
+              <div className={`${card.cardClass} border border-zinc-200 dark:border-zinc-800 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden shadow-xs cursor-help`}>
+                <div className="flex justify-between items-center w-full">
+                  <p className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">{card.titulo}</p>
+                  <div className={`w-1.5 h-1.5 rounded-full ${card.dotClass}`} />
+                </div>
+                <p className={card.valorClass}>{card.valor}</p>
+                <div className={`absolute bottom-0 left-0 right-0 h-0.5 ${card.barClass}`} />
+              </div>
+
+              <div
+                role="tooltip"
+                className={`pointer-events-none ${
+                  aberto ? "opacity-100" : "opacity-0"
+                } group-hover:opacity-100 transition-opacity duration-150 absolute top-full mt-2 z-30 w-52 sm:w-56 ${mobileAlign} ${card.tooltipAlign} rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300 shadow-lg`}
+              >
+                {card.descricao}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

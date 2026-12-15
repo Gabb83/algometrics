@@ -81,7 +81,7 @@ export default function ComparisonModeView({
   const exibirResultados = comparacaoFinalizada && !estaExecutando;
 
   return (
-    <main className="flex-1 overflow-y-auto bg-zinc-50/50 dark:bg-zinc-950/20 p-6 transition-colors duration-200">
+    <main className="flex-1 overflow-y-auto bg-zinc-50/50 dark:bg-zinc-950/20 p-4 md:p-6 transition-colors duration-200">
       <div className="mb-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
           <div>
@@ -97,7 +97,7 @@ export default function ComparisonModeView({
 
         <div className="flex flex-wrap items-center justify-center gap-6 p-4">
           {/* Algoritmo A */}
-          <div className="flex flex-col gap-2 min-w-60">
+          <div className="flex flex-col gap-2 w-full sm:w-auto sm:min-w-60">
             <select
               value={leftAlgorithm}
               disabled={estaExecutando || estaPausado}
@@ -122,7 +122,7 @@ export default function ComparisonModeView({
           </div>
 
           {/* Algoritmo B */}
-          <div className="flex flex-col gap-2 min-w-60">
+          <div className="flex flex-col gap-2 w-full sm:w-auto sm:min-w-60">
             <select
               value={rightAlgorithm}
               disabled={estaExecutando || estaPausado}
