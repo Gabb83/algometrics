@@ -129,6 +129,18 @@ export const experimentalTutorialSteps: EtapaTutorial[] = [
       "Análise Experimental: mede o total real de operações feitas por cada algoritmo.",
       "Curvas Teóricas: mostra o comportamento esperado de cada classe de complexidade.",
     ],
+    dica: "Você pode alternar entre as duas análises sempre que quiser comparar teoria e prática.",
+  },
+  {
+    titulo: "Volte para a página inicial",
+    focoId: "tutorial-analise-voltar",
+    focoPadding: 6,
+    descricao:
+      "Quando quiser retornar ao visualizador de ordenação, basta clicar no botão de seta no canto superior esquerdo.",
+    topicos: [
+      "Seta de voltar: leva você direto para o Modo Único e Modo Comparação.",
+      "Você também pode clicar na logo AlgoMetrics ao lado para retornar à página inicial.",
+    ],
     dica: "Clique em Concluir para começar a explorar os experimentos.",
   },
 ];
@@ -182,6 +194,18 @@ export const theoreticalTutorialSteps: EtapaTutorial[] = [
     topicos: [
       "Curvas Teóricas: compara o ritmo esperado de crescimento de cada classe.",
       "Análise Experimental: testa os algoritmos reais em diferentes listas para contrastar teoria e prática.",
+    ],
+    dica: "Você pode alternar entre as duas análises sempre que quiser comparar teoria e prática.",
+  },
+  {
+    titulo: "Volte para a página inicial",
+    focoId: "tutorial-analise-voltar",
+    focoPadding: 6,
+    descricao:
+      "Quando quiser retornar ao visualizador de ordenação, basta clicar no botão de seta no canto superior esquerdo.",
+    topicos: [
+      "Seta de voltar: leva você direto para o Modo Único e Modo Comparação.",
+      "Você também pode clicar na logo AlgoMetrics ao lado para retornar à página inicial.",
     ],
     dica: "Clique em Concluir e selecione as curvas à direita para começar.",
   },
