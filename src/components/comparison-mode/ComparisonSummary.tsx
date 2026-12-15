@@ -1,6 +1,7 @@
 "use client";
 
 import { memo } from "react";
+import AlgoMetricsLogo from "@/src/components/AlgoMetricsLogo";
 import type {
   ComparisonReport,
   MetricComparison,
@@ -174,19 +175,7 @@ export default function ComparisonSummary({
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
           <div className="flex items-center gap-2.5">
             <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
-              <svg
-                className="w-4 h-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="20" x2="18" y2="4" />
-                <line x1="12" y1="20" x2="12" y2="10" />
-                <line x1="6" y1="20" x2="6" y2="14" />
-              </svg>
+              <AlgoMetricsLogo className="w-4 h-4" />
             </div>
             <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
               Resultado da Comparação

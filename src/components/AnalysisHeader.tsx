@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AlgoMetricsLogo from "@/src/components/AlgoMetricsLogo";
 import BackToHomeButton from "@/src/components/BackToHomeButton";
 
 type AnalysisHeaderProps = {
@@ -24,8 +25,8 @@ export default function AnalysisHeader({
   onAbrirTutorial,
 }: AnalysisHeaderProps) {
   return (
-    <header className="sticky top-0 z-10 flex flex-col sm:flex-row items-center justify-between gap-3 px-8 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur">
-      <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-10 flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-8 py-3 sm:py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur">
+      <div id="tutorial-analise-voltar" className="flex items-center gap-3">
         <BackToHomeButton />
         <div className="h-6 w-px bg-zinc-200 dark:bg-zinc-800" />
         <Link
@@ -35,19 +36,7 @@ export default function AnalysisHeader({
           className="flex items-center gap-2.5 group select-none"
         >
           <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-transparent group-hover:scale-105 group-hover:shadow-md group-hover:shadow-indigo-600/20">
-            <svg
-              className="w-5 h-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="18" y1="20" x2="18" y2="4" />
-              <line x1="12" y1="20" x2="12" y2="10" />
-              <line x1="6" y1="20" x2="6" y2="14" />
-            </svg>
+            <AlgoMetricsLogo className="w-5 h-5" />
           </div>
           <h1 className="text-xl font-bold tracking-tight bg-linear-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
             AlgoMetrics
@@ -55,7 +44,7 @@ export default function AnalysisHeader({
         </Link>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3">
         <nav
           id="tutorial-analise-navegacao"
           aria-label="Alternar tipo de análise"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import AlgoMetricsLogo from "@/src/components/AlgoMetricsLogo";
 import { tutorialSteps, type EtapaTutorial } from "@/src/data/tutorialSteps";
 
 type WelcomeTutorialProps = {
@@ -35,10 +36,17 @@ export default function WelcomeTutorial({
   useEffect(() => {
     if (!focoId) return;
 
-    const elementoInicial = document.getElementById(focoId);
-    elementoInicial?.scrollIntoView({ block: "nearest" });
+    if (window.innerWidth >= 768) {
+      const elementoInicial = document.getElementById(focoId);
+      elementoInicial?.scrollIntoView({ block: "nearest" });
+    }
 
     const atualizarRect = () => {
+      if (window.innerWidth < 768) {
+        setFocoRect(null);
+        return;
+      }
+
       const elemento = document.getElementById(focoId);
       if (!elemento) {
         setFocoRect(null);
@@ -46,6 +54,11 @@ export default function WelcomeTutorial({
       }
 
       const r = elemento.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) {
+        setFocoRect(null);
+        return;
+      }
+
       const top = Math.max(0, r.top - focoPadding);
       const left = Math.max(0, r.left - focoPadding);
       const right = Math.min(window.innerWidth, r.right + focoPadding);
@@ -169,23 +182,11 @@ export default function WelcomeTutorial({
               : undefined
         }
       >
-      <div className="w-full max-w-xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
           <div className="flex items-center gap-2.5">
             <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
-              <svg
-                className="w-4 h-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="20" x2="18" y2="4" />
-                <line x1="12" y1="20" x2="12" y2="10" />
-                <line x1="6" y1="20" x2="6" y2="14" />
-              </svg>
+              <AlgoMetricsLogo className="w-4 h-4" />
             </div>
             <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
               Etapa {etapaAtual + 1} de {totalEtapas}
@@ -213,8 +214,20 @@ export default function WelcomeTutorial({
           </button>
         </div>
 
-        <div className="p-6">
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+        <div className="p-6 overflow-y-auto">
+          {ehPrimeiraEtapa && !etapa.focoId && (
+            <div className="flex justify-center mb-5">
+              <div className="flex items-center justify-center w-24 h-24 rounded-3xl bg-indigo-50 dark:bg-zinc-950/80 border border-indigo-200/70 dark:border-zinc-800 shadow-[0_0_32px_rgba(99,102,241,0.28)]">
+                <AlgoMetricsLogo className="w-16 h-16" gradient />
+              </div>
+            </div>
+          )}
+
+          <h2
+            className={`text-xl font-bold text-zinc-900 dark:text-white ${
+              ehPrimeiraEtapa && !etapa.focoId ? "text-center" : ""
+            }`}
+          >
             {etapa.titulo}
           </h2>
 

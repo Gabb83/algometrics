@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import AlgoMetricsLogo from "@/src/components/AlgoMetricsLogo";
 import BackToHomeButton from "@/src/components/BackToHomeButton";
 import type { CenarioEntrada } from "@/src/components/algorithm-analysis/algorithmAnalysis.config";
 
@@ -68,7 +69,7 @@ export default function Header({
   };
 
   return (
-    <header className="flex flex-col sm:flex-row items-center justify-between px-8 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 gap-4 z-10 shadow-xs">
+    <header className="flex flex-col sm:flex-row items-center justify-between px-4 sm:px-8 py-3 sm:py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 gap-3 sm:gap-4 z-10 shadow-xs">
       <div className="flex items-center gap-3">
         {viewMode === "compare" && onVoltarInicio && (
           <>
@@ -88,27 +89,15 @@ export default function Header({
           className="flex items-center gap-2.5 group select-none cursor-pointer"
         >
           <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-transparent group-hover:scale-105 group-hover:shadow-md group-hover:shadow-indigo-600/20">
-            <svg
-              className="w-5 h-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="18" y1="20" x2="18" y2="4" />
-              <line x1="12" y1="20" x2="12" y2="10" />
-              <line x1="6" y1="20" x2="6" y2="14" />
-            </svg>
+            <AlgoMetricsLogo className="w-5 h-5" />
           </div>
 
           <h1 className="text-xl font-bold tracking-tight bg-linear-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">AlgoMetrics</h1>
         </button>
       </div>
 
-      <div id="tutorial-controles-cabecalho" className="flex flex-wrap items-center gap-4">
-        <div className="flex items-center gap-3 text-sm font-medium bg-zinc-100 dark:bg-zinc-800 px-4 py-2 rounded-xl">
+      <div id="tutorial-controles-cabecalho" className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 sm:gap-4 w-full sm:w-auto">
+        <div className="flex items-center justify-between sm:justify-start gap-3 text-sm font-medium bg-zinc-100 dark:bg-zinc-800 px-3.5 sm:px-4 py-2 rounded-xl w-full sm:w-auto">
           <span className="text-zinc-500 dark:text-zinc-400">Velocidade:</span>
           <input
             type="range"
@@ -117,12 +106,12 @@ export default function Header({
             step="10"
             value={velocidade}
             onChange={(e) => setVelocidade(Number(e.target.value))}
-            className="accent-indigo-600 cursor-pointer h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none"
+            className="accent-indigo-600 cursor-pointer h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none flex-1 sm:flex-none"
           />
           <span className="text-xs text-indigo-600 dark:text-indigo-400 w-12 text-right">{velocidade}ms</span>
         </div>
 
-        <div className={`flex items-center gap-3 text-sm font-medium bg-zinc-100 dark:bg-zinc-800 px-4 py-2 rounded-xl transition-opacity ${disabled ? "opacity-50" : ""}`}>
+        <div className={`flex items-center justify-between sm:justify-start gap-3 text-sm font-medium bg-zinc-100 dark:bg-zinc-800 px-3.5 sm:px-4 py-2 rounded-xl transition-opacity w-full sm:w-auto ${disabled ? "opacity-50" : ""}`}>
           <span className="text-zinc-500 dark:text-zinc-400">Amostra:</span>
           <input
             type="range"
@@ -132,12 +121,12 @@ export default function Header({
             value={tamanhoAmostra}
             disabled={disabled}
             onChange={(e) => onAlterarTamanhoAmostra(Number(e.target.value))}
-            className="accent-indigo-600 cursor-pointer disabled:cursor-not-allowed h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none"
+            className="accent-indigo-600 cursor-pointer disabled:cursor-not-allowed h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none flex-1 sm:flex-none"
           />
           <span className="text-xs text-indigo-600 dark:text-indigo-400 w-8 text-right">{tamanhoAmostra}</span>
         </div>
 
-        <div className="flex flex-row gap-4">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-4 w-full sm:w-auto">
           <div ref={menuEmbaralharRef} className="relative">
             <button
               type="button"
@@ -171,7 +160,7 @@ export default function Header({
             {menuEmbaralharAberto && !disabled && (
               <div
                 role="menu"
-                className="absolute right-0 mt-2 w-48 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-1.5 shadow-xl z-40"
+                className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-48 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-1.5 shadow-xl z-40"
               >
                 {OPCOES_EMBARALHAR.map((opcao) => {
                   const ativo = cenarioEntrada === opcao.id;
