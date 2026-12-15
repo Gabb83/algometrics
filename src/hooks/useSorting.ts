@@ -52,10 +52,29 @@ export function useSorting() {
   setComplexidade(config.complexidade);
 };
 
-  const sleep = (ms: number): Promise<void> => {
+  const aguardarAbaVisivel = (): Promise<void> => {
+    if (typeof document === "undefined" || !document.hidden) {
+      return Promise.resolve();
+    }
+
     return new Promise<void>((resolve) => {
+      const handleVisibilityChange = () => {
+        if (!document.hidden) {
+          document.removeEventListener("visibilitychange", handleVisibilityChange);
+          resolve();
+        }
+      };
+
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+    });
+  };
+
+  const sleep = async (ms: number): Promise<void> => {
+    await aguardarAbaVisivel();
+    await new Promise<void>((resolve) => {
       setTimeout(resolve, ms);
     });
+    await aguardarAbaVisivel();
   };
 
   const {
