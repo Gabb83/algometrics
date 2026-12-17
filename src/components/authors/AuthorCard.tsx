@@ -18,14 +18,6 @@ function GitHubIcon() {
   );
 }
 
-function LinkedInIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-      <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8.08 18.45H5.1V9.02h2.98v9.43ZM6.59 7.73a1.73 1.73 0 1 1 0-3.46 1.73 1.73 0 0 1 0 3.46Zm12.3 10.72h-2.97v-4.59c0-1.09-.02-2.49-1.52-2.49-1.52 0-1.75 1.19-1.75 2.41v4.67H9.68V9.02h2.85v1.29h.04c.4-.74 1.37-1.52 2.82-1.52 3.01 0 3.57 1.98 3.57 4.55v5.11Z" />
-    </svg>
-  );
-}
-
 interface SocialBadgeProps {
   href?: string;
   label: string;
@@ -50,7 +42,7 @@ function SocialBadge({ href, label, icon }: SocialBadgeProps) {
   return (
     <span className="inline-flex items-center gap-2 rounded-lg bg-zinc-50 px-3 py-2 text-xs text-zinc-400 dark:bg-zinc-800/60 dark:text-zinc-500">
       {icon}
-      {label} a adicionar
+      {label}
     </span>
   );
 }
@@ -68,14 +60,6 @@ export default function AuthorCard({ autor }: AuthorCardProps) {
           : "border-zinc-200 dark:border-zinc-800"
       }`}
     >
-      <div className="flex items-start justify-between gap-3">
-        {autor.orientador && (
-          <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
-            Orientador(a)
-          </span>
-        )}
-      </div>
-
       <h2 className="mt-5 text-lg font-semibold">{autor.nome}</h2>
       <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{autor.funcao}</p>
 
@@ -84,12 +68,6 @@ export default function AuthorCard({ autor }: AuthorCardProps) {
           href={autor.github}
           label="GitHub" 
           icon={<GitHubIcon />}
-        />
-
-        <SocialBadge
-          href={autor.linkedin}
-          label="LinkedIn"
-          icon={<LinkedInIcon />}
         />
       </div>
     </article>

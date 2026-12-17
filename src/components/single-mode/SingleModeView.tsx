@@ -154,6 +154,23 @@ export default function SingleModeView({
             </Link>
           </div>
         </div>
+
+        <div className="mt-8">
+          <h2 className="text-xs font-semibold text-zinc-400 uppercase mb-3">Sobre</h2>
+
+          <div className="flex flex-col gap-2.5">
+            <Link
+              href="/authors"
+              onClick={aoSelecionar}
+              className="group w-full px-5 py-2.5 text-sm font-semibold rounded-xl flex items-center justify-between transition-all duration-200 active:scale-[0.98] bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-900/60 hover:bg-indigo-50/20 dark:hover:bg-indigo-500/5 shadow-2xs"
+            >
+              <span>Autores</span>
+              <span className="text-zinc-300 dark:text-zinc-700 font-normal group-hover:text-indigo-400 transition-colors">
+                →
+              </span>
+            </Link>
+          </div>
+        </div>
       </>
     );
   };
