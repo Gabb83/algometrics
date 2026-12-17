@@ -19,6 +19,7 @@ import { shellSort } from "../algoritms/shellSort";
 export function useSorting() {
   const [comparando, setComparando] = useState<number[]>([]);
   const [estaOrdenando, setEstaOrdenando] = useState<boolean>(false);
+  const [estaPausado, setEstaPausado] = useState<boolean>(false);
   const {
     array,
     setArray,
@@ -40,6 +41,8 @@ export function useSorting() {
   const [comparacoes, setComparacoes] = useState<number>(0);
   const [trocas, setTrocas] = useState<number>(0);
   const devePararRef = useRef<boolean>(false);
+  const pausadoRef = useRef<boolean>(false);
+  const runIdRef = useRef<number>(0);
 
   const configurarAlgoritmo = (algoritmo: Algoritmo) => {
   const config = CONFIG_ALGORITMOS[algoritmo];
@@ -49,10 +52,29 @@ export function useSorting() {
   setComplexidade(config.complexidade);
 };
 
-  const sleep = (ms: number): Promise<void> => {
+  const aguardarAbaVisivel = (): Promise<void> => {
+    if (typeof document === "undefined" || !document.hidden) {
+      return Promise.resolve();
+    }
+
     return new Promise<void>((resolve) => {
+      const handleVisibilityChange = () => {
+        if (!document.hidden) {
+          document.removeEventListener("visibilitychange", handleVisibilityChange);
+          resolve();
+        }
+      };
+
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+    });
+  };
+
+  const sleep = async (ms: number): Promise<void> => {
+    await aguardarAbaVisivel();
+    await new Promise<void>((resolve) => {
       setTimeout(resolve, ms);
     });
+    await aguardarAbaVisivel();
   };
 
   const {
@@ -69,17 +91,28 @@ export function useSorting() {
     gerarArrayBase();
     setComparando([]);
     devePararRef.current = false;
+    pausadoRef.current = false;
+    setEstaPausado(false);
     setComparacoes(0);
     setTrocas(0);
     resetarCronometro();
   };
 
-  const resetarVisualizador = () => {
+  const pararOrdenacao = () => {
+    runIdRef.current += 1;
     devePararRef.current = true;
+    pausadoRef.current = true;
+    setEstaPausado(true);
     pararCronometro();
-    restaurarArray();
     setComparando([]);
     setEstaOrdenando(false);
+  };
+
+  const resetarVisualizador = () => {
+    pararOrdenacao();
+    pausadoRef.current = false;
+    setEstaPausado(false);
+    restaurarArray();
     setNomeAlgoritmo("Nenhum Selecionado");
     setAlgoritmoSelecionado(null);
     setComplexidade({ piorCaso: "N/D", medioCaso: "N/D", melhorCaso: "N/D", espaco: "N/D" });
@@ -111,6 +144,8 @@ export function useSorting() {
     definirArrayBase(novoArray);
     setComparando([]);
     devePararRef.current = false;
+    pausadoRef.current = false;
+    setEstaPausado(false);
     setComparacoes(0);
     setTrocas(0);
     resetarCronometro();
@@ -126,17 +161,25 @@ export function useSorting() {
   const executarAlgoritmo = async (algoritmo: Algoritmo, funcaoOrdenacao: FuncaoOrdenacao) => {
     if (estaOrdenando) return;
 
+    const runId = ++runIdRef.current;
+    const continuar = pausadoRef.current && algoritmo === algoritmoSelecionado;
+    pausadoRef.current = false;
+    setEstaPausado(false);
     configurarAlgoritmo(algoritmo);
-    setComparacoes(0);
-    setTrocas(0);
+    if (!continuar) {
+      setComparacoes(0);
+      setTrocas(0);
+    }
     setComparando([]);
     devePararRef.current = false;
     setEstaOrdenando(true);
-    iniciarCronometro();
+    iniciarCronometro(continuar);
 
     const contexto: SortingContext = {
       array: [...array],
-      velocidade: velocidadeRef.current,
+      get velocidade() {
+        return velocidadeRef.current;
+      },
       shouldStop: () => devePararRef.current,
       sleep,
 
@@ -156,7 +199,9 @@ export function useSorting() {
     try {
       await funcaoOrdenacao(contexto);
     } finally {
-      finalizarOrdenacao();
+      if (runIdRef.current === runId) {
+        finalizarOrdenacao();
+      }
     }
   };
 
@@ -164,6 +209,7 @@ export function useSorting() {
     array,
     comparando,
     estaOrdenando,
+    estaPausado,
     velocidade,
     setVelocidade,
     nomeAlgoritmo,
@@ -174,6 +220,7 @@ export function useSorting() {
     tempo,
     gerarNovoArray,
     definirArray,
+    pararOrdenacao,
     resetarVisualizador,
     executarBubbleSort,
     executarSelectionSort,

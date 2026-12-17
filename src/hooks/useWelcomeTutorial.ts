@@ -10,19 +10,17 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-function getSnapshot() {
-  if (typeof window === "undefined") return true;
-  return window.localStorage.getItem(TUTORIAL_STORAGE_KEY) === "true";
-}
-
 function getServerSnapshot() {
   return true;
 }
 
-export function useWelcomeTutorial() {
+export function useWelcomeTutorial(storageKey: string = TUTORIAL_STORAGE_KEY) {
   const tutorialVisto = useSyncExternalStore(
     subscribe,
-    getSnapshot,
+    () => {
+      if (typeof window === "undefined") return true;
+      return window.localStorage.getItem(storageKey) === "true";
+    },
     getServerSnapshot
   );
   const [abertoManualmente, setAbertoManualmente] = useState(false);
@@ -34,7 +32,7 @@ export function useWelcomeTutorial() {
   };
 
   const fecharTutorial = () => {
-    window.localStorage.setItem(TUTORIAL_STORAGE_KEY, "true");
+    window.localStorage.setItem(storageKey, "true");
     setAbertoManualmente(false);
     listeners.forEach((listener) => listener());
   };
