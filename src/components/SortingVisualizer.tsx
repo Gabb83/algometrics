@@ -1,13 +1,28 @@
 type SortingVisualizerProps = {
   array: number[];
   comparando: number[];
+  alturaClass?: string;
 };
 
-export default function SortingVisualizer({ array, comparando }: SortingVisualizerProps) {
+export default function SortingVisualizer({
+  array,
+  comparando,
+  alturaClass = "h-56 sm:h-72 md:h-95",
+}: SortingVisualizerProps) {
   const maiorValor = Math.max(...array, 1);
+  const compacto = array.length > 26;
+
+  const tamanhoFonteMobile =
+    array.length <= 12
+      ? "text-[10px] -top-4"
+      : array.length <= 18
+        ? "text-[9px] -top-3.5"
+        : array.length <= 26
+          ? "text-[7px] -top-3"
+          : "text-[5.5px] -top-2.5";
 
   return (
-    <div className="flex items-end justify-center gap-1.5 w-full shrink-0 h-95 bg-white dark:bg-zinc-900 rounded-2xl p-6 md:p-8 shadow-xs border border-zinc-200/60 dark:border-zinc-800/60 mx-auto overflow-hidden">
+    <div className={`flex items-end justify-center ${compacto ? "gap-0.5 sm:gap-1" : "gap-0.5 sm:gap-1.5"} w-full shrink-0 ${alturaClass} bg-white dark:bg-zinc-900 rounded-2xl px-3 pb-3 pt-6 sm:p-6 md:p-8 shadow-xs border border-zinc-200/60 dark:border-zinc-800/60 mx-auto overflow-hidden`}>
       {array.map((valor, indice) => {
         const isComparando = comparando.includes(indice);
         const alturaPercentual = (valor / maiorValor) * 100;
@@ -24,22 +39,15 @@ export default function SortingVisualizer({ array, comparando }: SortingVisualiz
               }
             `}
           >
-            <p className="
-              absolute -top-5 left-1/2 -translate-x-1/2 
-              hidden sm:block text-xs font-bold text-zinc-500 dark:text-zinc-400 
-              group-hover/bar:block group-hover/bar:text-indigo-600 dark:group-hover/bar:text-indigo-400
-              transition-colors whitespace-nowrap
-            ">
+            <p className={`
+              absolute left-1/2 -translate-x-1/2 font-bold text-zinc-500 dark:text-zinc-400
+              group-hover/bar:text-indigo-600 dark:group-hover/bar:text-indigo-400
+              transition-colors whitespace-nowrap leading-none
+              ${tamanhoFonteMobile} sm:-top-5
+              ${compacto ? "sm:text-[10px]" : "sm:text-xs"}
+            `}>
               {valor}
             </p>
-
-            <span className="
-              sm:hidden absolute -top-8 left-1/2 -translate-x-1/2 
-              bg-zinc-900 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 
-              group-hover/bar:opacity-100 transition-opacity pointer-events-none z-30
-            ">
-              {valor}
-            </span>
           </div>
         );
       })}

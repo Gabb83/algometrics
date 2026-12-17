@@ -1,22 +1,100 @@
 "use client";
 
-import { useState } from "react";
-import { tutorialSteps } from "@/src/data/tutorialSteps";
+import { useEffect, useState } from "react";
+import AlgoMetricsLogo from "@/src/components/AlgoMetricsLogo";
+import { tutorialSteps, type EtapaTutorial } from "@/src/data/tutorialSteps";
 
 type WelcomeTutorialProps = {
   isOpen: boolean;
   onClose: () => void;
+  steps?: EtapaTutorial[];
+};
+
+type SpotlightRect = {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+  right: number;
+  bottom: number;
+  arredondado: boolean;
+  deslocarDireita: boolean;
+  deslocarEsquerda: number;
 };
 
 export default function WelcomeTutorial({
-  isOpen, onClose
+  isOpen, onClose, steps = tutorialSteps
 }: WelcomeTutorialProps) {
   const [etapaAtual, setEtapaAtual] = useState(0);
+  const [focoRect, setFocoRect] = useState<SpotlightRect | null>(null);
+
+  const etapaConfig = isOpen ? steps[etapaAtual] : undefined;
+  const focoId = etapaConfig?.focoId;
+  const focoPadding = etapaConfig?.focoPadding ?? 0;
+  const posicaoModal = etapaConfig?.posicaoModal;
+
+  useEffect(() => {
+    if (!focoId) return;
+
+    if (window.innerWidth >= 768) {
+      const elementoInicial = document.getElementById(focoId);
+      elementoInicial?.scrollIntoView({ block: "nearest" });
+    }
+
+    const atualizarRect = () => {
+      if (window.innerWidth < 768) {
+        setFocoRect(null);
+        return;
+      }
+
+      const elemento = document.getElementById(focoId);
+      if (!elemento) {
+        setFocoRect(null);
+        return;
+      }
+
+      const r = elemento.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) {
+        setFocoRect(null);
+        return;
+      }
+
+      const top = Math.max(0, r.top - focoPadding);
+      const left = Math.max(0, r.left - focoPadding);
+      const right = Math.min(window.innerWidth, r.right + focoPadding);
+      const bottom = Math.min(window.innerHeight, r.bottom + focoPadding);
+
+      setFocoRect({
+        top,
+        left,
+        width: Math.max(0, right - left),
+        height: Math.max(0, bottom - top),
+        right,
+        bottom,
+        arredondado: focoPadding > 0,
+        deslocarDireita: right < window.innerWidth * 0.6,
+        deslocarEsquerda:
+          left > window.innerWidth * 0.4 ? window.innerWidth - left + 16 : 0,
+      });
+    };
+
+    const rafId = window.requestAnimationFrame(atualizarRect);
+    window.addEventListener("resize", atualizarRect);
+    window.addEventListener("scroll", atualizarRect, true);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", atualizarRect);
+      window.removeEventListener("scroll", atualizarRect, true);
+    };
+  }, [focoId, focoPadding]);
 
   if (!isOpen) return null;
 
-  const totalEtapas = tutorialSteps.length;
-  const etapa = tutorialSteps[etapaAtual];
+  const spotlight = focoId ? focoRect : null;
+
+  const totalEtapas = steps.length;
+  const etapa = steps[etapaAtual];
   const ehPrimeiraEtapa = etapaAtual === 0;
   const ehUltimaEtapa = etapaAtual === totalEtapas - 1;
 
@@ -40,27 +118,75 @@ export default function WelcomeTutorial({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50"
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
+      {spotlight ? (
+        <>
+          <div
+            className="fixed bg-zinc-950/60 backdrop-blur-xs"
+            style={{ top: 0, left: 0, right: 0, height: Math.max(0, spotlight.top) }}
+          />
+          <div
+            className="fixed bg-zinc-950/60 backdrop-blur-xs"
+            style={{ top: spotlight.bottom, left: 0, right: 0, bottom: 0 }}
+          />
+          <div
+            className="fixed bg-zinc-950/60 backdrop-blur-xs"
+            style={{
+              top: spotlight.top,
+              left: 0,
+              width: Math.max(0, spotlight.left),
+              height: spotlight.height,
+            }}
+          />
+          <div
+            className="fixed bg-zinc-950/60 backdrop-blur-xs"
+            style={{
+              top: spotlight.top,
+              left: spotlight.right,
+              right: 0,
+              height: spotlight.height,
+            }}
+          />
+          <div
+            className={`fixed ring-2 ring-inset ring-indigo-500 shadow-[0_0_28px_rgba(99,102,241,0.35)] pointer-events-auto ${
+              spotlight.arredondado ? "rounded-2xl" : ""
+            }`}
+            style={{
+              top: spotlight.top,
+              left: spotlight.left,
+              width: spotlight.width,
+              height: spotlight.height,
+            }}
+          />
+        </>
+      ) : (
+        <div className="fixed inset-0 bg-zinc-950/60 backdrop-blur-xs" />
+      )}
+
+      <div
+        className={`relative z-10 flex h-full w-full p-4 transition-all duration-200 ${
+          spotlight && posicaoModal === "bottom-center"
+            ? "items-end justify-center md:pb-6"
+            : spotlight && posicaoModal === "right-edge"
+              ? "items-center justify-center md:justify-end md:p-6"
+              : "items-center justify-center"
+        }`}
+        style={
+          spotlight && posicaoModal === "right" && spotlight.deslocarDireita
+            ? { paddingLeft: spotlight.right + 16 }
+            : spotlight && posicaoModal === "left" && spotlight.deslocarEsquerda > 0
+              ? { paddingRight: spotlight.deslocarEsquerda }
+              : undefined
+        }
+      >
+      <div className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
           <div className="flex items-center gap-2.5">
             <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
-              <svg
-                className="w-4 h-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="20" x2="18" y2="4" />
-                <line x1="12" y1="20" x2="12" y2="10" />
-                <line x1="6" y1="20" x2="6" y2="14" />
-              </svg>
+              <AlgoMetricsLogo className="w-4 h-4" />
             </div>
             <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
               Etapa {etapaAtual + 1} de {totalEtapas}
@@ -88,8 +214,20 @@ export default function WelcomeTutorial({
           </button>
         </div>
 
-        <div className="p-6">
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+        <div className="p-6 overflow-y-auto">
+          {ehPrimeiraEtapa && !etapa.focoId && (
+            <div className="flex justify-center mb-5">
+              <div className="flex items-center justify-center w-24 h-24 rounded-3xl bg-indigo-50 dark:bg-zinc-950/80 border border-indigo-200/70 dark:border-zinc-800 shadow-[0_0_32px_rgba(99,102,241,0.28)]">
+                <AlgoMetricsLogo className="w-16 h-16" gradient />
+              </div>
+            </div>
+          )}
+
+          <h2
+            className={`text-xl font-bold text-zinc-900 dark:text-white ${
+              ehPrimeiraEtapa && !etapa.focoId ? "text-center" : ""
+            }`}
+          >
             {etapa.titulo}
           </h2>
 
@@ -119,7 +257,7 @@ export default function WelcomeTutorial({
 
         <div className="px-6 py-4 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 flex flex-col gap-4">
           <div className="flex items-center justify-center gap-2">
-            {tutorialSteps.map((step, index) => (
+            {steps.map((step, index) => (
               <button
                 key={step.titulo}
                 type="button"
@@ -163,6 +301,7 @@ export default function WelcomeTutorial({
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
