@@ -2,57 +2,61 @@
 
 O AlgoMetrics é um visualizador interativo desenvolvido em Next.js, TypeScript e Tailwind CSS que transforma a lógica abstrata de algoritmos de ordenação em animações gráficas em tempo real. Ele é projetado para ajudar estudantes e entusiastas de programação a entenderem melhor como os algoritmos de ordenação funcionam, proporcionando uma experiência visual imersiva.
 
-A aplicação permite que estudantes e desenvolvedores controlem a velocidade da execução, embaralhem dados instantaneamente e analisem o comportamento visual de cada método. Ao integrar tabelas dinâmicas de complexidade Big O, ele serve como uma ferramenta educacional poderosa para compreender a eficiência de tempo e espaço de estruturas de dados.
-
 ## 📸 Screenshots
-![Preview do AlgoMetrics](./public//images//dashboard-lightmode.png)
-![Preview do AlgoMetrics](./public//images//dashboard-darkmode.png)
-![Preview do AlgoMetrics](./public//images//dashboard-execucao.png)
+![Preview do AlgoMetrics](./public//images//home-ordenacao.png)
+![Preview do AlgoMetrics](./public//images//home-ordenando.png)
+![Preview do AlgoMetrics](./public//images//curvas-teoricas.png)
 
 ## 🚀 Funcionalidades
-- Visualização interativa de algoritmos de ordenação.
-- Controle de velocidade de execução.
-- Embaralhamento instantâneo de dados.
-- Tabelas dinâmicas de complexidade Big O.
-- Interface intuitiva e responsiva.
+- **Modo Único:** visualização em tempo real com destaque das comparações, controle de velocidade (`10ms` a `200ms`), tamanho de amostra (`5` a `36`), pausar/parar, resetar, cartões de métricas e explicação por etapas de cada algoritmo.
+- **Modo Comparação:** execução simultânea de dois algoritmos sobre a mesma entrada, com relatório comparativo (tempo, comparações, trocas, esforço total e vencedor).
+- **Cenários de entrada:** embaralhamento e geração nos modos *Aleatório*, *Ordenado* e *Reverso*.
+- **Análise Experimental (`/algorithm-analysis`):** benchmarks com curvas de esforço operacional (`comparações + movimentações`), gráficos individuais, escalas *Linear* e *Logarítmica* e tabela resumo.
+- **Curvas Teóricas (`/theoretical-curves`):** comparação assintótica interativa para `O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, `O(n²)` e `O(2ⁿ)`.
+- **Tutoriais guiados e Autores (`/authors`):** passo a passo interativo em cada tela e página com a equipe e orientação do projeto.
 
 ## 🛠️ Tecnologias Utilizadas
-  - Next.js 
-  - TypeScript
-  - Tailwind CSS
-  - React
+- **Next.js** (`16.2.7`)
+- **React** (`19.2.4`)
+- **TypeScript** (`^5`)
+- **Tailwind CSS** (`^4` + `@tailwindcss/postcss`)
+- **ESLint** (`eslint-config-next`)
+- **Docker / Docker Compose**
 
 
 ## 📚 Algoritmos de Ordenação & Complexidade Big O
-🔹 Algoritmos Simples
-- Bubble Sort - Complexidade de Tempo (Pior/Médio Caso): $O(n^2)$
-- Selection Sort - Complexidade de Tempo (Pior/Médio Caso): $O(n^2)$
-- Insertion Sort - Complexidade de Tempo (Pior/Médio Caso): $O(n^2)$
-- Cocktail Sort (Bubble Sort Bidirecional) - Complexidade de Tempo (Pior/Médio Caso): $O(n^2)$
+### 🔹 Algoritmos Simples
+- **Bubble Sort** — Melhor: $O(n)$ | Médio/Pior: $O(n^2)$ | Espaço: $O(1)$
+- **Selection Sort** — Melhor/Médio/Pior: $O(n^2)$ | Espaço: $O(1)$
+- **Insertion Sort** — Melhor: $O(n)$ | Médio/Pior: $O(n^2)$ | Espaço: $O(1)$
+- **Cocktail Sort** — Melhor: $O(n)$ | Médio/Pior: $O(n^2)$ | Espaço: $O(1)$
 
-<br>
-
-🔸 Algoritmos Avançados
-- Merge Sort - Complexidade de Tempo (Todos os Casos): $O(n \log n)$ | Espaço: $O(n)$
-- Quick Sort - Complexidade de Tempo (Médio Caso): $O(n \log n)$ | Pior Caso: $O(n^2)$ | Espaço: $O(\log n)$ médio e $O(n)$ no pior caso
-- Heap Sort - Complexidade de Tempo (Todos os Casos): $O(n \log n)$ | Espaço: $O(1)$
-- Shell Sort - Complexidade de Tempo (Pior Caso): $O(n^2)$ | Espaço: $O(1)$
+### 🔸 Algoritmos Avançados
+- **Merge Sort** — Melhor/Médio/Pior: $O(n \log n)$ | Espaço: $O(n)$
+- **Quick Sort** — Melhor/Médio: $O(n \log n)$ | Pior: $O(n^2)$ | Espaço: $O(\log n)$ médio / $O(n)$ pior caso
+- **Heap Sort** — Melhor/Médio/Pior: $O(n \log n)$ | Espaço: $O(1)$
+- **Shell Sort** — Melhor: $O(n \log n)^*$ | Médio: $O(n^{1.5})^*$ | Pior: $O(n^2)^*$ | Espaço: $O(1)$
 
 ## 📂 Estrutura do Projeto
 ```
-├── app
-│   ├── theoretical-curves
+algometrics/
+├── app/
+│   ├── algorithm-analysis/
+│   │   └── page.tsx
+│   ├── authors/
+│   │   └── page.tsx
+│   ├── theoretical-curves/
 │   │   └── page.tsx
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx
 │
-├── public
-│   └── images
+├── public/
+│   └── images/
 │
-├── src
-│   ├── algoritms
-│   │   ├── types
+├── src/
+│   ├── algoritms/
+│   │   ├── types/
 │   │   │   └── SortingContext.ts
 │   │   ├── bubbleSort.ts
 │   │   ├── cocktailSort.ts
@@ -62,47 +66,73 @@ A aplicação permite que estudantes e desenvolvedores controlem a velocidade da
 │   │   ├── quickSort.ts
 │   │   ├── selectionSort.ts
 │   │   └── shellSort.ts
-│   │
-│   ├── analysis
+|   |
+│   ├── analysis/
 │   │   ├── analysisRunner.ts
 │   │   ├── benchmark.ts
 │   │   ├── theoreticalCurves.ts
 │   │   └── types.ts
-│   │
-│   ├── components
-│   │   ├── comparison-mode
-│   │   │   └── ComparisonModeView.tsx
-│   │   ├── single-mode
+|   |
+│   ├── components/
+│   │   ├── algorithm-analysis/
+│   │   │   ├── algorithmAnalysis.config.ts
+│   │   │   ├── AlgorithmAnalysisView.tsx
+│   │   │   ├── AlgorithmSelector.tsx
+│   │   │   ├── AnalysisControls.tsx
+│   │   │   ├── ComparativeEffortChart.tsx
+│   │   │   └── IndividualAlgorithmCard.tsx
+│   │   ├── authors/
+│   │   │   └── AuthorCard.tsx
+│   │   ├── comparison-mode/
+│   │   │   ├── ComparisonModeView.tsx
+│   │   │   └── ComparisonSummary.tsx
+│   │   ├── single-mode/
 │   │   │   └── SingleModeView.tsx
-│   │   ├── theoretical-curves
+│   │   ├── theoretical-curves/
 │   │   │   ├── ComplexitySelector.tsx
 │   │   │   ├── TheoreticalChart.tsx
 │   │   │   ├── TheoreticalChartPanel.tsx
 │   │   │   ├── TheoreticalControls.tsx
-│   │   │   ├── TheoreticalCurvesView.tsx
-│   │   │   └── theoreticalCurves.config.ts
+│   │   │   ├── theoreticalCurves.config.ts
+│   │   │   └── TheoreticalCurvesView.tsx
+│   │   ├── AlgoMetricsLogo.tsx
+│   │   ├── AlgorithmInfo.tsx
+│   │   ├── AnalysisHeader.tsx
+│   │   ├── BackToHomeButton.tsx
 │   │   ├── Button.tsx
 │   │   ├── ComparisonPanel.tsx
 │   │   ├── ComparisonStats.tsx
 │   │   ├── Footer.tsx
 │   │   ├── Header.tsx
 │   │   ├── MetricsCard.tsx
-│   │   └── SortingVisualizer.tsx
+│   │   ├── SortingVisualizer.tsx
+│   │   └── WelcomeTutorial.tsx
 │   │
+│   ├── data/
+│   │   ├── algorithmExplanations.ts
+│   │   └── tutorialSteps.ts
+|   |
 │   ├── hooks
 │   │   ├── sortingConfig.ts
 │   │   ├── useSorting.ts
 │   │   ├── useSortingArray.ts
-│   │   └── useSortingTimer.ts
-│   │
+│   │   ├── useSortingTimer.ts
+│   │   └── useWelcomeTutorial.ts
+|   |
+│   ├── mocks/
+│   │   └── authors.ts
+|   |
 │   └── utils
+|       ├── comparisonMetrics.ts
 │       └── executarAlgoritmo.ts
 │
 ├── .dockerignore
-├── .gitignore
 ├── docker-compose.yml
 ├── Dockerfile
+├── eslint.config.mjs
+├── next.config.ts
 ├── package.json
+├── postcss.config.mjs
 ├── tsconfig.json
 └── README.md
 ```
